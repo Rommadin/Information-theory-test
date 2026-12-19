@@ -35,7 +35,20 @@
         <div class="hero-copy">
           <span class="eyebrow">Information Theory · Exam Trainer</span>
           <h1 id="heroTitle">Проверьте себя по теории информации</h1>
-          <p class="lead">110 вопросов с четырьмя близкими по смыслу вариантами ответа. После теста сайт покажет, где вы ошиблись, и даст кнопку «Повторить ошибки».</p>
+          <p class="lead">110 вопросов с четырьмя близкими по смыслу вариантами ответа. Можно пройти весь тест или выбрать диапазон вопросов. После теста сайт покажет, где вы ошиблись, и даст кнопку «Повторить ошибки».</p>
+          <div class="range-picker">
+            <div class="range-head">
+              <span class="range-label">Диапазон вопросов</span>
+              <span class="range-note" id="rangeNote">110 вопросов</span>
+            </div>
+            <div class="range-options" id="rangeOptions" role="group" aria-label="Выберите диапазон вопросов">
+              <button class="chip is-active" type="button" data-range="all" aria-pressed="true">Все <span>110</span></button>
+              <button class="chip" type="button" data-range="1-25" aria-pressed="false">1–25 <span>25</span></button>
+              <button class="chip" type="button" data-range="26-50" aria-pressed="false">26–50 <span>25</span></button>
+              <button class="chip" type="button" data-range="51-75" aria-pressed="false">51–75 <span>25</span></button>
+              <button class="chip" type="button" data-range="76-110" aria-pressed="false">76–110 <span>35</span></button>
+            </div>
+          </div>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" id="startBtn" type="button">Начать тест <span aria-hidden="true">→</span></button>
             <button class="btn btn-secondary btn-lg" id="startMistakesBtn" type="button">Повторить ошибки <span class="btn-count" id="startMistakesCount">0</span></button>
@@ -89,8 +102,8 @@
           <li>
             <span class="step-num">1</span>
             <div>
-              <strong>Отвечайте на вопросы</strong>
-              <p>В каждом вопросе 4 похожих варианта — нужно выбрать один. Сразу после выбора появится правильный ответ и пояснение.</p>
+              <strong>Выберите диапазон и отвечайте на вопросы</strong>
+              <p>Можно пройти все 110 вопросов или один блок: 1–25, 26–50, 51–75 или 76–110. В каждом вопросе 4 похожих варианта — сразу после выбора появится правильный ответ и пояснение.</p>
             </div>
           </li>
           <li>

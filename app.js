@@ -10,6 +10,14 @@
   const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
   const ALL_IDS = QUESTIONS.map((q) => q.id);
 
+  const RANGES = {
+    all: { from: 1, to: 110, mode: "full", label: null },
+    "1-25": { from: 1, to: 25, mode: "range", label: "1–25" },
+    "26-50": { from: 26, to: 50, mode: "range", label: "26–50" },
+    "51-75": { from: 51, to: 75, mode: "range", label: "51–75" },
+    "76-110": { from: 76, to: 110, mode: "range", label: "76–110" }
+  };
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -68,6 +76,7 @@
   let currentScreen = "start";
   let baseFilter = "all";
   let baseQuery = "";
+  let selectedRange = "all";
   let toastTimer = 0;
 
   const els = {
@@ -78,6 +87,8 @@
     startBtn: $("#startBtn"),
     startMistakesBtn: $("#startMistakesBtn"),
     startMistakesCount: $("#startMistakesCount"),
+    rangeBtns: $$("[data-range]"),
+    rangeNote: $("#rangeNote"),
     statTotal: $("#statTotal"),
     statMistakes: $("#statMistakes"),
     statAccuracy: $("#statAccuracy"),
@@ -195,6 +206,37 @@
     }, 2600);
   }
 
+  /* ---------- диапазон вопросов ---------- */
+
+  function getRangeIds(key) {
+    const range = RANGES[key] || RANGES.all;
+    return ALL_IDS.filter((id) => id >= range.from && id <= range.to);
+  }
+
+  function setSelectedRange(key) {
+    const nextKey = RANGES[key] ? key : "all";
+    selectedRange = nextKey;
+    const range = RANGES[nextKey];
+    const count = getRangeIds(nextKey).length;
+
+    els.rangeBtns.forEach((button) => {
+      const active = button.dataset.range === nextKey;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (els.rangeNote) {
+      els.rangeNote.textContent = nextKey === "all"
+        ? `${count} ${questionsWord(count)}`
+        : `№${range.from}–${range.to} · ${count} ${questionsWord(count)}`;
+    }
+  }
+
+  function startSelectedRange() {
+    const range = RANGES[selectedRange] || RANGES.all;
+    startRun(getRangeIds(selectedRange), range.mode, range.label);
+  }
+
   /* ---------- навигация и счетчики ---------- */
 
   function showScreen(name) {
@@ -271,7 +313,7 @@
 
   /* ---------- запуск теста и вопросы ---------- */
 
-  function startRun(ids, mode) {
+  function startRun(ids, mode, label) {
     const validIds = [];
     const seen = new Set();
     ids.forEach((rawId) => {
@@ -292,9 +334,12 @@
       if (!ok) return;
     }
 
+    const runMode = mode === "mistakes" ? "mistakes" : mode === "range" ? "range" : "full";
+
     run = {
       ids: validIds,
-      mode: mode === "mistakes" ? "mistakes" : "full",
+      mode: runMode,
+      label: runMode === "range" ? String(label || "") : null,
       index: 0,
       answers: [],
       currentAnswered: false,
@@ -334,7 +379,11 @@
       ...q.wrong.map((text) => ({ text, ok: false }))
     ]);
 
-    els.quizModeLabel.textContent = run.mode === "mistakes" ? "Разбор ошибок" : "Полный тест";
+    els.quizModeLabel.textContent = run.mode === "mistakes"
+      ? "Разбор ошибок"
+      : run.mode === "range"
+        ? `Диапазон ${run.label}`
+        : "Полный тест";
     els.quizCounter.textContent = `Вопрос ${run.index + 1} из ${run.ids.length}`;
     els.questionKicker.textContent = `Вопрос №${q.id} · всего в базе ${QUESTIONS.length}`;
     els.questionText.textContent = q.q;
@@ -528,6 +577,7 @@
 
     lastRun = {
       mode: finished.mode,
+      label: finished.label,
       ids: finished.ids.slice(),
       answers: finished.answers.slice(),
       wrongRecords: wrongRecords.slice(),
@@ -578,6 +628,9 @@
     addResultChip(`✓ Верно: ${correct}`, "good");
     addResultChip(`✕ Ошибок: ${wrongRecords.length}`, wrongRecords.length ? "bad" : "");
     addResultChip(`Точность: ${pct}%`, "info");
+    if (finished.mode === "range" && finished.label) {
+      addResultChip(`Диапазон: ${finished.label}`, "info");
+    }
     if (finished.mode === "mistakes" && total > 0) {
       const remaining = finished.ids.filter((id) => mistakes[id]).length;
       addResultChip(`Осталось в ошибках: ${remaining}`, remaining ? "bad" : "good");
@@ -767,7 +820,10 @@
       tab.addEventListener("click", () => navigate(tab.dataset.view));
     });
 
-    els.startBtn.addEventListener("click", () => startRun(ALL_IDS, "full"));
+    els.startBtn.addEventListener("click", startSelectedRange);
+    els.rangeBtns.forEach((button) => {
+      button.addEventListener("click", () => setSelectedRange(button.dataset.range));
+    });
     els.startMistakesBtn.addEventListener("click", () => startRun(getMistakeIds(), "mistakes"));
     els.nextBtn.addEventListener("click", nextQuestion);
     els.quitBtn.addEventListener("click", quitQuiz);
@@ -778,7 +834,13 @@
         : [];
       startRun(ids, "mistakes");
     });
-    els.retryAgainBtn.addEventListener("click", () => startRun(ALL_IDS, "full"));
+    els.retryAgainBtn.addEventListener("click", () => {
+      if (lastRun && lastRun.mode !== "mistakes") {
+        startRun(lastRun.ids, lastRun.mode, lastRun.label);
+      } else {
+        startRun(ALL_IDS, "full");
+      }
+    });
     els.resultBaseBtn.addEventListener("click", () => navigate("base"));
     els.resultHomeBtn.addEventListener("click", () => navigate("train"));
 
@@ -804,6 +866,7 @@
   function init() {
     bindEvents();
     refreshCounters();
+    setSelectedRange(selectedRange);
     renderBase();
     renderMistakes();
     showScreen("start");
