@@ -1,1189 +1,1202 @@
 // База вопросов: 110 вопросов по теории информации.
 // Формат: id, q (вопрос), correct (верный ответ), wrong (3 правдоподобных дистрактора), why (пояснение).
+// Варианты ответа подобраны сопоставимыми по длине, чтобы нельзя было угадать верный по его размеру.
 const QUESTIONS = [
   {
     id: 1,
-    q: "Who is considered the founder of Information Theory?",
-    correct: "Claude Shannon",
-    wrong: ["Norbert Wiener", "Andrey Kolmogorov", "Harry Nyquist"],
-    why: "Клод Шеннон заложил основы теории информации в работе «A Mathematical Theory of Communication» (1948)."
+    q: "What was Shannon's key conceptual step in his 1948 paper that made information measurable?",
+    correct: "Modeling sources statistically and measuring information as average uncertainty.",
+    wrong: [
+      "Defining information as the semantic meaning that a message conveys to people.",
+      "Linking the information content of a message to the physical energy of its signal.",
+      "Treating messages as deterministic sequences that require no probabilistic model."
+    ],
+    why: "Шеннон предложил вероятностную модель источника и меру неопределённости — энтропию, отказавшись от смысловой трактовки информации."
   },
   {
     id: 2,
-    q: "What does Information Theory study?",
-    correct: "The quantitative laws of information: how it is measured, compressed, stored, and transmitted.",
+    q: "Which description best captures the scope of Shannon's information theory?",
+    correct: "The quantitative laws of representing, compressing, storing, and transmitting information.",
     wrong: [
-      "The meaning and semantic content of messages.",
-      "The design of electronic communication hardware.",
-      "The social effects of mass communication."
+      "The study of how the semantic content of messages affects their transmission rate.",
+      "The engineering design and hardware implementation of digital communication systems.",
+      "The analysis of the social, psychological, and linguistic effects of mass media."
     ],
-    why: "Теория информации изучает количественные закономерности информации, а не смысл сообщений или устройство аппаратуры."
+    why: "Теория информации изучает количественные закономерности представления, сжатия и передачи информации, а не её смысл или аппаратуру."
   },
   {
     id: 3,
-    q: "How is an information source modeled in Information Theory?",
-    correct: "As a random process — a sequence of random variables governed by a probability distribution.",
+    q: "Why is a probabilistic model essential when representing an information source?",
+    correct: "The uncertainty about which message will appear is what entropy quantifies.",
     wrong: [
-      "As a deterministic sequence of fixed messages.",
-      "As a finite automaton with no probabilistic behavior.",
-      "As a continuous signal that has no probabilistic model."
+      "Only random sources can be compressed without any loss of information.",
+      "Probabilistic models ensure that consecutive symbols are always independent.",
+      "A deterministic source cannot produce messages over a finite alphabet."
     ],
-    why: "Источник описывается вероятностной моделью — последовательностью случайных величин."
+    why: "Энтропия измеряет неопределённость выбора сообщения, поэтому источник описывают случайным процессом с распределением вероятностей."
   },
   {
     id: 4,
-    q: "What are the two fundamental theorems in Shannon's paper?",
-    correct: "The source coding theorem and the channel coding theorem.",
+    q: "Which pair correctly matches Shannon's two coding theorems with the limits they establish?",
+    correct: "Source coding bounds lossless compression; channel coding bounds reliable transmission.",
     wrong: [
-      "The sampling theorem and the Kraft inequality.",
-      "Fano's inequality and Pinsker's inequality.",
-      "The perfect secrecy theorem and the data processing theorem."
+      "Source coding bounds reliable transmission; channel coding bounds lossless compression.",
+      "Source coding bounds lossy compression; channel coding bounds encryption security.",
+      "Source coding bounds channel capacity; channel coding bounds source entropy rate."
     ],
-    why: "Две центральные теоремы статьи Шеннона — о кодировании источника и о кодировании канала."
+    why: "Теорема о кодировании источника устанавливает предел сжатия, а теорема о кодировании канала — предел надёжной передачи."
   },
   {
     id: 5,
     q: "What is the main purpose of the source coding theorem?",
-    correct: "To establish the ultimate limit of lossless data compression: the entropy rate of the source.",
+    correct: "It establishes the entropy rate as the ultimate limit of lossless compression.",
     wrong: [
-      "To establish the maximum reliable transmission rate over a noisy channel.",
-      "To determine the minimum distortion in lossy compression.",
-      "To prove that feedback increases channel capacity."
+      "It establishes the channel capacity as the limit of reliable transmission.",
+      "It establishes the minimum distortion achievable at a given compression rate.",
+      "It establishes that feedback can increase the capacity of a memoryless channel."
     ],
-    why: "Теорема о кодировании источника утверждает, что без потерь источник можно сжать до его энтропийной скорости, но не сильнее."
+    why: "Без потерь источник можно сжать до его энтропийной скорости, но не сильнее — это и утверждает теорема о кодировании источника."
   },
   {
     id: 6,
-    q: "What is channel capacity?",
-    correct: "The maximum rate at which information can be transmitted over a channel with arbitrarily small error probability.",
+    q: "Which statement correctly defines the capacity C of a discrete memoryless channel?",
+    correct: "The supremum of rates with error probability tending to zero as the block length grows.",
     wrong: [
-      "The maximum bandwidth of the physical channel.",
-      "The maximum entropy of the channel output.",
-      "The maximum number of symbols the channel can carry per second regardless of noise."
+      "The maximum number of channel symbols that can be transmitted during one second.",
+      "The largest output entropy attainable over all possible input distributions.",
+      "The largest mutual information between two independent uses of the channel."
     ],
     why: "Пропускная способность — это супремум достижимых скоростей, при которых вероятность ошибки стремится к нулю."
   },
   {
     id: 7,
-    q: "Why may the received signal be different from the transmitted signal?",
-    correct: "Because of noise and distortion introduced by the channel.",
+    q: "Why can the received signal differ from the transmitted signal even when the transmitter works correctly?",
+    correct: "Noise and distortion in the channel make the output a probabilistic function of the input.",
     wrong: [
-      "Because the source entropy always increases during transmission.",
-      "Because digital information cannot be transmitted reliably.",
-      "Because the receiver always has a larger alphabet than the transmitter."
+      "The entropy of the source inevitably increases while its message is being transmitted.",
+      "Digital transmission always loses at least one bit of information per channel use.",
+      "The receiver alphabet must always contain more symbols than the transmitter alphabet."
     ],
-    why: "Шум и искажения в канале делают принятый сигнал недетерминированной функцией переданного."
+    why: "Шум и искажения в канале делают принятый сигнал недетерминированной (вероятностной) функцией переданного."
   },
   {
     id: 8,
-    q: "What is the main idea of the concept \"information is digital\"?",
-    correct: "Any information can be represented by discrete symbols (bits), and analog signals can be converted into digital form.",
+    q: "What does the statement that information is digital mean in Shannon's framework?",
+    correct: "Messages can be represented by discrete symbols, and analog signals can be digitized.",
     wrong: [
-      "Only information stored in computers is truly information.",
-      "Digital information has no entropy.",
-      "Analog signals cannot carry information."
+      "Only data stored in digital computers counts as information that can be transmitted.",
+      "Discrete symbols carry information, while analog signals can never carry information.",
+      "Digital information has zero entropy once it has been converted from an analog signal."
     ],
-    why: "Идея цифрового представления: информация сводится к последовательности дискретных символов, обычно битов."
+    why: "Идея цифрового представления: информация сводится к последовательности дискретных символов, обычно битов, а аналоговый сигнал можно оцифровать."
   },
   {
     id: 9,
-    q: "What is a discrete random variable?",
-    correct: "A random variable that takes values in a finite or countably infinite set.",
+    q: "Which random variable is called discrete?",
+    correct: "One that takes values in a finite or countably infinite set of numbers.",
     wrong: [
-      "A random variable that can take any real value.",
-      "A random variable with a uniform distribution.",
-      "A variable whose value is known in advance."
+      "One that can take any real value within some finite interval of numbers.",
+      "One that takes values only in a finite set and never in a countable one.",
+      "One whose values are always distributed uniformly over its entire alphabet."
     ],
     why: "Дискретная случайная величина имеет конечный или счётный алфавит значений."
   },
   {
     id: 10,
     q: "What is the alphabet of a random variable X?",
-    correct: "The set of all possible values that X can take.",
+    correct: "The set of all values that the variable X can take.",
     wrong: [
-      "The set of values of X with positive probability.",
+      "The set of values that X takes with positive probability.",
       "The set of probabilities assigned to the values of X.",
-      "The set of all possible outcomes of the underlying experiment."
+      "The set of all outcomes of the underlying random experiment."
     ],
-    why: "Алфавит — все возможные значения. Значения с нулевой вероятностью входят в алфавит, но не в носитель."
+    why: "Алфавит — все возможные значения переменной. Значения с нулевой вероятностью входят в алфавит, но не в носитель."
   },
   {
     id: 11,
-    q: "What does the probability distribution P(X) describe?",
-    correct: "A mapping that assigns to each value x the probability that X = x.",
+    q: "What does the probability distribution P(X) of a discrete random variable specify?",
+    correct: "The probability P(X = x) assigned to every possible value x.",
     wrong: [
-      "A mapping that assigns to each outcome a numerical value.",
-      "The set of values that X can take.",
-      "The average value of X over repeated trials."
+      "A numerical score assigned to every outcome of the experiment.",
+      "The complete list of values that the variable X can possibly take.",
+      "The average value of X computed over many independent repetitions."
     ],
     why: "Распределение P(X) сопоставляет каждому значению x вероятность P(X = x)."
   },
   {
     id: 12,
-    q: "What is the support of a random variable?",
-    correct: "The set of values x for which P(X = x) > 0.",
+    q: "What is the support of a discrete random variable X?",
+    correct: "The set of all values x for which P(X = x) > 0.",
     wrong: [
-      "The entire alphabet of X, including zero-probability values.",
-      "The set of values with the largest probability.",
-      "The expected value of X."
+      "The full alphabet of X, including values of probability zero.",
+      "The set of values that have the largest probability under X.",
+      "The sum of all values of X weighted by their probabilities."
     ],
-    why: "Носитель — это значения, которые действительно могут появиться с положительной вероятностью."
+    why: "Носитель — значения, которые действительно могут появиться с положительной вероятностью; он уже алфавита."
   },
   {
     id: 13,
-    q: "When are two random variables independent?",
-    correct: "P(X,Y) = P(X)P(Y) for all x and y.",
+    q: "Which condition is equivalent to random variables X and Y being independent?",
+    correct: "P(X, Y) = P(X) · P(Y) for all x and y.",
     wrong: [
-      "P(X|Y) = P(Y|X) for all x and y.",
-      "H(X) = H(Y).",
-      "P(X,Y) = P(X) + P(Y) for all x and y."
+      "P(X | Y) = P(Y | X) for all x and y.",
+      "H(X) = H(Y) and H(X | Y) = 0 for all x and y.",
+      "P(X, Y) = P(X) + P(Y) for all values x and y."
     ],
-    why: "Независимость означает факторизацию совместного распределения в произведение маргинальных."
+    why: "Независимость означает факторизацию совместного распределения в произведение маргинальных: P(X,Y) = P(X)P(Y)."
   },
   {
     id: 14,
-    q: "What does mutual independence mean?",
-    correct: "Every variable is independent of every subset of the others; the joint distribution is the product of all marginals.",
+    q: "What does mutual independence of X1, …, Xn require?",
+    correct: "Every variable is independent of every subset of the remaining ones.",
     wrong: [
-      "Every pair of variables is independent.",
-      "The variables have equal entropy.",
-      "Each variable is independent of the sum of the others."
+      "Every pair of variables is independent, but larger subsets need not be.",
+      "All variables have the same entropy and pairwise zero correlation.",
+      "Each variable is independent of the sum of all the other variables."
     ],
-    why: "Взаимная независимость сильнее попарной: независимыми должны быть все подмножества переменных."
+    why: "Взаимная независимость сильнее попарной: совместное распределение должно распадаться в произведение всех маргинальных для любых подмножеств."
   },
   {
     id: 15,
-    q: "What is pairwise independence?",
-    correct: "Every pair of variables is independent, which does not necessarily imply mutual independence.",
+    q: "Which statement about pairwise and mutual independence is correct?",
+    correct: "Pairwise independence does not imply mutual independence for three or more variables.",
     wrong: [
-      "All variables together are mutually independent.",
-      "Every variable is independent of all the others jointly.",
-      "The variables are independent only after conditioning on a fourth variable."
+      "Mutual independence does not imply pairwise independence for three or more variables.",
+      "Pairwise and mutual independence are equivalent for every finite set of variables.",
+      "Pairwise independence implies mutual independence whenever all variables are binary."
     ],
-    why: "Попарная независимость не гарантирует взаимную независимость для трёх и более переменных."
+    why: "Контрпример: X и Y — независимые честные биты, Z = X ⊕ Y. Тогда переменные попарно независимы, но не взаимно независимы."
   },
   {
     id: 16,
-    q: "What is conditional independence?",
-    correct: "P(X,Z | Y) = P(X | Y)P(Z | Y) for all values.",
+    q: "What is the definition of conditional independence of X and Z given Y?",
+    correct: "P(X, Z | Y) = P(X | Y) · P(Z | Y) for all values.",
     wrong: [
-      "P(X,Y,Z) = P(X)P(Y)P(Z).",
-      "P(X | Z,Y) = P(X | Z) + P(X | Y).",
-      "X and Z are independent in their marginal distributions."
+      "P(X, Z | Y) = P(X | Y) · P(Z) for all possible values.",
+      "P(X, Y | Z) = P(X | Z) · P(Y | Z) for all values.",
+      "P(X, Z) = P(X) · P(Z) for all values, with no condition on Y."
     ],
-    why: "Условная независимость означает, что при известном Y совместное распределение X и Z факторизуется."
+    why: "Условная независимость означает, что при известном Y совместное распределение X и Z факторизуется в произведение условных."
   },
   {
     id: 17,
-    q: "In the Markov chain X → Y → Z, what is the relationship between X and Z?",
-    correct: "X and Z are conditionally independent given Y.",
+    q: "In the Markov chain X → Y → Z, which relation must hold?",
+    correct: "I(X; Z | Y) = 0",
     wrong: [
-      "X and Z are independent in their marginals.",
-      "Z is a deterministic function of X.",
-      "X and Z are independent given every subset of variables."
+      "I(X; Y | Z) = 0",
+      "I(Y; Z | X) = 0",
+      "I(X; Z | Y) = I(X; Z)"
     ],
-    why: "В марковской цепи X → Y → Z выполняется I(X;Z|Y) = 0."
+    why: "В марковской цепи X → Y → Z выполняется условная независимость X и Z при известном Y, то есть I(X; Z | Y) = 0."
   },
   {
     id: 18,
-    q: "What does conditional independence of X and Z given Y mean?",
-    correct: "Knowing Y makes X and Z independent: P(X,Z|Y)=P(X|Y)P(Z|Y), equivalently I(X;Z|Y)=0.",
+    q: "What does conditional independence of X and Z given Y imply?",
+    correct: "Knowing Y removes all mutual information between X and Z: I(X; Z | Y) = 0.",
     wrong: [
-      "Knowing Y increases the dependence between X and Z.",
-      "X and Z are independent, and Y is independent of both.",
-      "P(X,Y,Z)=P(X)P(Y)P(Z)."
+      "Knowing Y creates additional dependence between X and Z: I(X; Z | Y) > I(X; Z).",
+      "X and Z are independent, and Y is independent of both of them as well.",
+      "X, Y, and Z are mutually independent: P(X, Y, Z) = P(X)P(Y)P(Z)."
     ],
-    why: "Условная независимость — это независимость после фиксации условия Y."
+    why: "Условная независимость — это независимость после фиксации условия Y: I(X; Z | Y) = 0."
   },
   {
     id: 19,
-    q: "What is a Markov chain?",
-    correct: "A sequence in which each variable is conditionally independent of all earlier variables given its immediate predecessor.",
+    q: "Which factorization defines a Markov chain X1 → X2 → … → Xn?",
+    correct: "P(x1,…,xn) = P(x1) · Π_{i=2..n} P(xi | x_{i−1})",
     wrong: [
-      "A sequence of mutually independent random variables.",
-      "A sequence in which each variable is a deterministic function of the previous one.",
-      "A sequence with identical marginal distributions."
+      "P(x1,…,xn) = P(x1) · Π_{i=2..n} P(xi | x1)",
+      "P(x1,…,xn) = Π_{i=1..n} P(xi) · P(x1 | xn)",
+      "P(x1,…,xn) = P(x1) · Π_{i=2..n} P(x_{i−1} | xi)"
     ],
-    why: "Марковская цепь: P(x1,...,xn) = P(x1)P(x2|x1)...P(xn|x_{n-1})."
+    why: "Марковская цепь: каждый символ зависит только от непосредственного предшественника, поэтому P(x1,…,xn) = P(x1) P(x2|x1) … P(xn|x_{n−1})."
   },
   {
     id: 20,
-    q: "What is the key property of three random variables X1, X2, and X3 forming a Markov chain?",
-    correct: "Given X2, X1 and X3 are independent: I(X1;X3|X2)=0.",
+    q: "Which statement expresses the Markov property of a process X1, X2, …?",
+    correct: "Given the present state, the future is independent of the entire past.",
     wrong: [
-      "X1, X2, and X3 are mutually independent.",
-      "X1 and X3 are independent without conditioning.",
-      "X2 is independent of X1 and X3."
+      "Given the entire past, the future is independent of the present state.",
+      "Given the present state, the future is independent only of the previous state.",
+      "Given the entire past, the present is always a deterministic function of it."
     ],
-    why: "Ключевое свойство марковской цепи — условная независимость через соседнюю переменную."
+    why: "Марковское свойство: P(x_{n+1} | x1,…,xn) = P(x_{n+1} | xn) — при известном настоящем будущее не зависит от прошлого."
   },
   {
     id: 21,
-    q: "What happens when the order of a Markov chain is reversed?",
-    correct: "It remains a Markov chain: X1 → X2 → X3 implies X3 → X2 → X1.",
+    q: "If X1 → X2 → X3 is a Markov chain, what can be said about the reversed order X3 → X2 → X1?",
+    correct: "It is also a Markov chain under the same joint distribution.",
     wrong: [
-      "It is no longer a Markov chain in general.",
-      "It becomes a sequence of independent variables.",
-      "It becomes a Markov chain only if the variables are uniform."
+      "It is no longer a Markov chain for any non-uniform distribution.",
+      "It becomes a sequence of mutually independent random variables.",
+      "It is a Markov chain only when all three variables have equal entropy."
     ],
-    why: "Марковское свойство симметрично относительно обращения порядка."
+    why: "Марковское свойство симметрично относительно обращения порядка: X1 → X2 → X3 влечёт X3 → X2 → X1."
   },
   {
     id: 22,
-    q: "What is a Markov subchain?",
-    correct: "Any subsequence of a Markov chain is again a Markov chain.",
+    q: "Which statement about subsequences of a Markov chain is true?",
+    correct: "Every subsequence of a Markov chain is again a Markov chain.",
     wrong: [
-      "Only consecutive pairs form a Markov chain.",
-      "Only the first and last variables form a Markov chain.",
-      "No proper subsequence can be a Markov chain."
+      "Only subsequences of consecutive variables are again Markov chains.",
+      "Only the first and last variables of a Markov chain form a Markov chain.",
+      "No proper subsequence of a Markov chain can be a Markov chain."
     ],
-    why: "Любая подцепь марковской цепи снова является марковской цепью."
+    why: "Любая подцепь марковской цепи (в том числе по не подряд идущим индексам) снова является марковской цепью."
   },
   {
     id: 23,
-    q: "What are the four main Shannon information measures?",
+    q: "Which set lists the four fundamental Shannon information measures?",
     correct: "Entropy, conditional entropy, mutual information, and conditional mutual information.",
     wrong: [
-      "Entropy, variance, covariance, and correlation.",
-      "Capacity, redundancy, distortion, and error probability.",
-      "Joint entropy, joint probability, marginal probability, and likelihood."
+      "Entropy, variance, covariance, and the standard Pearson correlation coefficient.",
+      "Capacity, redundancy, distortion, and the average probability of decoding error.",
+      "Joint entropy, joint probability, marginal probability, and the likelihood ratio."
     ],
-    why: "Четыре основные меры Шеннона: H(X), H(Y|X), I(X;Y), I(X;Y|Z)."
+    why: "Четыре основные меры Шеннона: H(X), H(Y|X), I(X;Y) и I(X;Y|Z)."
   },
   {
     id: 24,
-    q: "What does entropy measure?",
-    correct: "The average uncertainty (or information content) of a random variable.",
+    q: "What does the Shannon entropy H(X) measure?",
+    correct: "The average uncertainty about the outcome of the random variable X.",
     wrong: [
-      "The maximum value that a random variable can take.",
-      "The spread of a random variable around its mean.",
-      "The probability of the most likely outcome."
+      "The largest numerical value that the random variable X can attain in a trial.",
+      "The average squared deviation of X from its expected value.",
+      "The probability that the most likely outcome of X actually occurs."
     ],
     why: "Энтропия — средняя неопределённость исхода случайной величины."
   },
   {
     id: 25,
-    q: "What is the unit of entropy when the logarithm has base 2?",
-    correct: "Bit.",
-    wrong: ["Nat.", "Byte.", "Hartley."],
-    why: "При логарифме по основанию 2 единица энтропии — бит."
+    q: "A source emits four symbols with probabilities 1/2, 1/4, 1/8, and 1/8. What is its entropy in bits?",
+    correct: "1.75 bits",
+    wrong: ["1.5 bits", "1.875 bits", "2 bits"],
+    why: "H(X) = ½·1 + ¼·2 + ⅛·3 + ⅛·3 = 0.5 + 0.5 + 0.375 + 0.375 = 1.75 бита."
   },
   {
     id: 26,
-    q: "What does the entropy of a random variable depend on?",
-    correct: "Only on the probability distribution of X, not on the numerical values of its outcomes.",
+    q: "What does the entropy of a discrete random variable depend on?",
+    correct: "Only on the probabilities of the outcomes, not on their numeric labels.",
     wrong: [
-      "On the numerical values of the outcomes and their probabilities.",
-      "Only on the size of the alphabet, not on the probabilities.",
-      "On the mean and variance of X."
+      "On both the probabilities of the outcomes and the numerical values assigned to them.",
+      "Only on the size of the alphabet, not on the probabilities of the outcomes.",
+      "On the mean and variance of the random variable and on its alphabet size."
     ],
     why: "Энтропия зависит от вероятностей, но не от того, какими числами обозначены исходы."
   },
   {
     id: 27,
-    q: "When does a binary entropy function reach its maximum value?",
-    correct: "At p = 1/2, where it equals 1 bit.",
+    q: "Where does the binary entropy function h(p) reach its maximum, and what is that maximum?",
+    correct: "At p = 1/2, where h(p) = 1 bit.",
     wrong: [
-      "At p = 0, where it equals 0 bits.",
-      "At p = 1, where it equals 1 bit.",
-      "At p = 1/4, where it equals 0.811 bits."
+      "At p = 1/4, where h(p) = 0.811 bits.",
+      "At p = 1, where h(p) = 1 bit.",
+      "At p = 1/3, where h(p) = 0.918 bits."
     ],
-    why: "Функция h(p) максимальна при p = 1/2 и равна 1 биту."
+    why: "Функция h(p) = −p log2 p − (1−p) log2(1−p) максимальна при p = 1/2 и равна 1 биту."
   },
   {
     id: 28,
-    q: "What does conditional entropy H(Y|X) measure?",
+    q: "What does the conditional entropy H(Y | X) measure?",
     correct: "The average uncertainty about Y that remains after X is known.",
     wrong: [
-      "The uncertainty about X that remains after Y is known.",
-      "The uncertainty about the pair (X,Y).",
-      "The information that X and Y share."
+      "The average uncertainty about X that remains after Y is known.",
+      "The total uncertainty about the pair of variables (X, Y) together.",
+      "The amount of information that X and Y have in common."
     ],
     why: "H(Y|X) — сколько в среднем остаётся неизвестного про Y, если X уже известен."
   },
   {
     id: 29,
-    q: "What is joint entropy H(X,Y)?",
-    correct: "The entropy of the pair (X,Y), equal to H(X) + H(Y|X).",
+    q: "Which identity always holds for the joint entropy H(X, Y)?",
+    correct: "H(X, Y) = H(X) + H(Y | X)",
     wrong: [
-      "The sum H(X) + H(Y) always.",
-      "The information shared by X and Y.",
-      "The entropy of X minus the entropy of Y."
+      "H(X, Y) = H(X) + H(Y)",
+      "H(X, Y) = H(X | Y) − H(Y)",
+      "H(X, Y) = H(X) − H(Y | X)"
     ],
-    why: "Совместная энтропия — неопределённость пары; по цепному правилу H(X,Y)=H(X)+H(Y|X)."
+    why: "По цепному правилу H(X,Y) = H(X) + H(Y|X); равенство H(X)+H(Y) выполнено только для независимых X и Y."
   },
   {
     id: 30,
-    q: "What is the main meaning of mutual information between X and Y?",
-    correct: "The amount of information that X and Y share, i.e., the reduction in uncertainty about one from knowing the other.",
+    q: "What is the main interpretation of mutual information I(X; Y)?",
+    correct: "The reduction in uncertainty about one variable obtained by knowing the other.",
     wrong: [
-      "The total uncertainty of X and Y combined.",
-      "The uncertainty about X after Y is known.",
-      "The probability that X and Y are equal."
+      "The total uncertainty contained in the two variables X and Y taken together.",
+      "The uncertainty about X that remains after the value of Y has been observed.",
+      "The probability that the observed values of X and Y happen to be equal."
     ],
-    why: "Взаимная информация I(X;Y)=H(X)−H(X|Y) показывает, насколько знание одной величины уменьшает неопределённость другой."
+    why: "I(X;Y) = H(X) − H(X|Y) показывает, насколько знание одной величины уменьшает неопределённость другой."
   },
   {
     id: 31,
-    q: "What is a special property of mutual information I(X;Y)?",
-    correct: "It is symmetric: I(X;Y) = I(Y;X).",
+    q: "Which identity always holds for mutual information I(X; Y)?",
+    correct: "I(X; Y) = H(X) + H(Y) − H(X, Y)",
     wrong: [
-      "It is always equal to H(X) + H(Y).",
-      "It is antisymmetric: I(X;Y) = -I(Y;X).",
-      "It can be negative when X and Y are dependent."
+      "I(X; Y) = H(X) + H(Y) + H(X, Y)",
+      "I(X; Y) = H(X | Y) + H(Y | X)",
+      "I(X; Y) = H(X, Y) − H(X | Y)"
     ],
-    why: "Взаимная информация симметрична и неотрицательна."
+    why: "I(X;Y) = H(X) + H(Y) − H(X,Y). Симметричность и неотрицательность следуют из этой формулы."
   },
   {
     id: 32,
-    q: "What does conditional mutual information measure?",
-    correct: "The information shared by X and Y given that Z is known.",
+    q: "Which identity correctly expresses conditional mutual information I(X; Y | Z)?",
+    correct: "I(X; Y | Z) = H(X | Z) − H(X | Y, Z)",
     wrong: [
-      "The information shared by X and Y without any conditioning.",
-      "The information about Z contained in X and Y separately.",
-      "The entropy of Z given X and Y."
+      "I(X; Y | Z) = H(X | Z) + H(X | Y, Z)",
+      "I(X; Y | Z) = H(X | Y) − H(X | Y, Z)",
+      "I(X; Y | Z) = H(X | Z) − H(X | Y)"
     ],
-    why: "I(X;Y|Z) — сколько информации об X содержит Y после того, как известен Z."
+    why: "I(X;Y|Z) = H(X|Z) − H(X|Y,Z): условная взаимная информация — уменьшение неопределённости X при знании Y, если Z уже известен."
   },
   {
     id: 33,
-    q: "What is another name for variational distance?",
-    correct: "Total variation distance.",
-    wrong: ["Kullback–Leibler divergence.", "Hamming distance.", "Euclidean distance."],
-    why: "Вариационное расстояние также называют расстоянием полной вариации."
+    q: "Variational distance between two probability distributions is also known as which distance?",
+    correct: "Total variation distance",
+    wrong: [
+      "Kullback–Leibler divergence",
+      "Kolmogorov–Smirnov distance",
+      "Cramér–von Mises distance"
+    ],
+    why: "Вариационное расстояние также называют расстоянием полной вариации (total variation)."
   },
   {
     id: 34,
-    q: "What does variational distance measure?",
-    correct: "The largest difference between the probabilities that two distributions assign to the same event (half the L1 distance).",
+    q: "Which formula defines the variational distance V(P, Q)?",
+    correct: "V(P, Q) = ½ Σ_x |P(x) − Q(x)|",
     wrong: [
-      "The average logarithmic ratio of probabilities.",
-      "The number of symbols on which two distributions differ.",
-      "The squared difference between their means."
+      "V(P, Q) = Σ_x |P(x) − Q(x)|",
+      "V(P, Q) = max_x |P(x) − Q(x)|",
+      "V(P, Q) = ½ Σ_x (P(x) − Q(x))²"
     ],
-    why: "V(P,Q) = 1/2 Σ|P(x)−Q(x)| — максимальное расхождение вероятностей одного и того же события."
+    why: "V(P,Q) = ½ Σ|P(x)−Q(x)| = max_A |P(A)−Q(A)| — максимальное расхождение вероятностей одного и того же события."
   },
   {
     id: 35,
     q: "What is the main purpose of the chain rule for entropy?",
-    correct: "To express the joint entropy of many variables as a sum of conditional entropies.",
+    correct: "To decompose a joint entropy into a sum of conditional entropies.",
     wrong: [
-      "To express mutual information as a difference of entropies.",
-      "To prove that entropy is always maximized by the uniform distribution.",
-      "To compute the capacity of a channel."
+      "To decompose mutual information into a sum of marginal entropies.",
+      "To prove that the uniform distribution maximizes entropy on a given alphabet.",
+      "To express channel capacity through the probability of a decoding error."
     ],
     why: "Цепное правило раскладывает совместную энтропию на последовательность условных энтропий."
   },
   {
     id: 36,
-    q: "What does the chain rule for entropy describe?",
-    correct: "H(X1,...,Xn) = Σ_{i=1}^n H(Xi | X1,...,X_{i-1}).",
+    q: "Which formula states the chain rule for entropy?",
+    correct: "H(X1,…,Xn) = Σ_{i=1}^n H(Xi | X1,…,X_{i−1})",
     wrong: [
-      "H(X1,...,Xn) = Σ H(Xi) for independent variables only.",
-      "I(X;Y) = H(X) − H(X|Y).",
-      "H(X,Y) = H(X) + H(Y) + I(X;Y)."
+      "H(X1,…,Xn) = Σ_{i=1}^n H(Xi | X1,…,Xi)",
+      "H(X1,…,Xn) = Σ_{i=1}^n H(Xi | X1,…,Xn)",
+      "H(X1,…,Xn) = Σ_{i=1}^n H(Xi)"
     ],
     why: "Совместная энтропия равна сумме условных энтропий, добавляемых по одной переменной."
   },
   {
     id: 37,
-    q: "What does informational divergence measure?",
-    correct: "The expected logarithmic ratio log(P(X)/Q(X)); the inefficiency of using Q when the true distribution is P.",
+    q: "Which expression defines the informational divergence D(P || Q)?",
+    correct: "D(P || Q) = Σ_x P(x) log(P(x) / Q(x))",
     wrong: [
-      "The maximum absolute difference between P and Q.",
-      "The amount of information shared by P and Q.",
-      "The entropy of the distribution P."
+      "D(P || Q) = Σ_x Q(x) log(Q(x) / P(x))",
+      "D(P || Q) = Σ_x P(x) log(Q(x) / P(x))",
+      "D(P || Q) = Σ_x Q(x) log(P(x) / Q(x))"
     ],
-    why: "Дивергенция Кульбака–Лейблера D(P||Q) показывает, сколько теряется при замене истинного P на Q."
+    why: "Дивергенция Кульбака–Лейблера D(P||Q) = Σ P(x) log(P(x)/Q(x)) показывает потери при замене истинного P на Q."
   },
   {
     id: 38,
-    q: "Is informational divergence symmetric?",
-    correct: "No, in general D(P||Q) ≠ D(Q||P).",
+    q: "Which statement about the symmetry of informational divergence D(P || Q) is correct?",
+    correct: "In general D(P || Q) ≠ D(Q || P); it is not symmetric.",
     wrong: [
-      "Yes, D(P||Q) = D(Q||P) always.",
-      "Only for binary distributions.",
-      "Only when P and Q have disjoint supports."
+      "Always D(P || Q) = D(Q || P), so it is a true metric.",
+      "D(P || Q) = D(Q || P) holds only when P and Q are binary.",
+      "D(P || Q) = D(Q || P) holds only when both are uniform."
     ],
-    why: "Информационная дивергенция направлена: перестановка P и Q меняет результат."
+    why: "Информационная дивергенция направлена: перестановка P и Q в общем случае меняет результат."
   },
   {
     id: 39,
-    q: "When is informational divergence equal to zero?",
-    correct: "If and only if P = Q (almost everywhere).",
+    q: "When is the informational divergence D(P || Q) equal to zero?",
+    correct: "If and only if P(x) = Q(x) for every value of x.",
     wrong: [
-      "If and only if P and Q have the same support.",
-      "If and only if P and Q have the same mean.",
-      "If and only if P and Q are uniform."
+      "If and only if P and Q have exactly the same support.",
+      "If and only if P and Q have the same mean and variance.",
+      "If and only if both P and Q are uniform on the same alphabet."
     ],
-    why: "D(P||Q) = 0 тогда и только тогда, когда распределения совпадают."
+    why: "D(P||Q) = 0 тогда и только тогда, когда распределения совпадают (P = Q почти всюду)."
   },
   {
     id: 40,
-    q: "What is the main idea of the log-sum inequality?",
-    correct: "Σ a_i log(a_i/b_i) ≥ (Σ a_i) log(Σ a_i / Σ b_i), with equality when a_i/b_i is constant.",
+    q: "Which inequality is the log-sum inequality?",
+    correct: "Σ a_i log(a_i/b_i) ≥ (Σ a_i) log(Σ a_i / Σ b_i)",
     wrong: [
-      "Σ a_i log(a_i/b_i) ≤ (Σ a_i) log(Σ a_i / Σ b_i).",
-      "Σ a_i b_i ≥ (Σ a_i)(Σ b_i).",
-      "log(Σ a_i) = Σ log a_i."
+      "Σ a_i log(a_i/b_i) ≤ (Σ a_i) log(Σ a_i / Σ b_i)",
+      "Σ a_i log(a_i/b_i) ≥ (Σ a_i) log(Σ b_i / Σ a_i)",
+      "Σ a_i log(a_i/b_i) ≤ (Σ b_i) log(Σ a_i / Σ b_i)"
     ],
-    why: "Неравенство лог-суммы — базовый инструмент для доказательства неравенств теории информации."
+    why: "Неравенство лог-суммы: Σ a_i log(a_i/b_i) ≥ (Σ a_i) log((Σ a_i)/(Σ b_i)), равенство при постоянном отношении a_i/b_i."
   },
   {
     id: 41,
-    q: "What does Pinsker's inequality connect?",
-    correct: "Informational divergence and variational distance: small divergence implies small variational distance.",
+    q: "Which two quantities does Pinsker's inequality relate?",
+    correct: "Informational divergence and variational distance",
     wrong: [
-      "Entropy and mutual information.",
-      "Channel capacity and signal-to-noise ratio.",
-      "Source coding redundancy and block length."
+      "Differential entropy and mutual information",
+      "Channel capacity and signal-to-noise ratio",
+      "Coding redundancy and the source block length"
     ],
-    why: "Неравенство Пинскера связывает дивергенцию Кульбака–Лейблера с вариационным расстоянием."
+    why: "Неравенство Пинскера связывает дивергенцию Кульбака–Лейблера с вариационным расстоянием: малость дивергенции гарантирует малость вариационного расстояния."
   },
   {
     id: 42,
-    q: "When is conditional mutual information equal to zero?",
+    q: "When is conditional mutual information I(X; Y | Z) equal to zero?",
     correct: "When X and Y are conditionally independent given Z.",
     wrong: [
-      "When X and Y are independent in their marginals.",
-      "When Z is a deterministic function of X.",
-      "When H(X|Z) = H(Y|Z)."
+      "When X and Y are independent in their marginal distributions.",
+      "When Z is a deterministic function of both X and Y.",
+      "When the entropies H(X | Z) and H(Y | Z) are equal."
     ],
-    why: "I(X;Y|Z)=0 тогда и только тогда, когда X и Y условно независимы при известном Z."
+    why: "I(X;Y|Z) = 0 тогда и только тогда, когда X и Y условно независимы при известном Z."
   },
   {
     id: 43,
-    q: "What can we say about Shannon's information measures?",
-    correct: "They are all nonnegative: entropy, conditional entropy, mutual information, and conditional mutual information.",
+    q: "Which statement about the basic Shannon information measures is correct?",
+    correct: "All four basic Shannon measures are always nonnegative for any joint distribution.",
     wrong: [
-      "They can be negative when the variables are dependent.",
-      "Only entropy is guaranteed to be nonnegative.",
-      "They are nonnegative only for two variables."
+      "All four are nonnegative except entropy, which can be negative for discrete variables.",
+      "Entropy and conditional entropy are nonnegative, but mutual information can be negative.",
+      "All four are nonnegative only when the random variables are mutually independent."
     ],
-    why: "Все четыре базовые меры Шеннона неотрицательны."
+    why: "Все четыре базовые меры Шеннона — H(X), H(Y|X), I(X;Y), I(X;Y|Z) — всегда неотрицательны."
   },
   {
     id: 44,
-    q: "When is the entropy of a random variable equal to zero?",
-    correct: "When X is deterministic (one outcome has probability 1).",
+    q: "Which probability distribution has zero entropy?",
+    correct: "A deterministic one, e.g. (1, 0, 0)",
     wrong: [
-      "When X is uniform over its alphabet.",
-      "When X has a large alphabet.",
-      "When X is independent of another variable."
+      "A uniform one, e.g. (1/3, 1/3, 1/3)",
+      "A binary one, e.g. (1/2, 1/2, 0)",
+      "A skewed one, e.g. (1/2, 1/4, 1/4)"
     ],
-    why: "Энтропия равна нулю, когда исход известен заранее, то есть распределение вырождено."
+    why: "Энтропия равна нулю только у вырожденного распределения, когда один исход имеет вероятность 1."
   },
   {
     id: 45,
-    q: "When is conditional entropy H(Y|X) equal to zero?",
+    q: "When is the conditional entropy H(Y | X) equal to zero?",
     correct: "When Y is a deterministic function of X.",
     wrong: [
-      "When X and Y are independent.",
-      "When Y is uniform.",
-      "When X is a deterministic function of Y."
+      "When X is a deterministic function of Y.",
+      "When X and Y are independent random variables.",
+      "When the marginal distribution of Y is uniform."
     ],
-    why: "H(Y|X)=0 означает, что по X значение Y определяется однозначно."
+    why: "H(Y|X) = 0 означает, что по значению X значение Y определяется однозначно; обратное включение не обязательно."
   },
   {
     id: 46,
-    q: "When is mutual information between X and Y equal to zero?",
-    correct: "When X and Y are independent.",
+    q: "When is the mutual information I(X; Y) equal to zero?",
+    correct: "When X and Y are independent random variables.",
     wrong: [
-      "When X and Y are identical.",
-      "When one of them is uniform.",
-      "When H(X) = H(Y)."
+      "When X and Y are identical random variables.",
+      "When the marginal distribution of X is uniform.",
+      "When X and Y have exactly the same entropy value."
     ],
-    why: "I(X;Y)=0 тогда и только тогда, когда X и Y независимы."
+    why: "I(X;Y) = 0 тогда и только тогда, когда X и Y независимы."
   },
   {
     id: 47,
-    q: "What does the theorem \"Conditioning does not increase entropy\" mean?",
-    correct: "H(Y|X) ≤ H(Y): knowing X cannot increase the uncertainty about Y.",
+    q: "Which inequality expresses that conditioning does not increase entropy?",
+    correct: "H(Y | X) ≤ H(Y)",
     wrong: [
-      "H(Y|X) ≥ H(Y): conditioning always adds uncertainty.",
-      "H(Y|X) = H(Y) for every X.",
-      "H(X|Y) ≤ H(Y|X) always."
+      "H(Y | X) ≥ H(Y)",
+      "H(Y | X, Z) ≥ H(Y | X)",
+      "H(X | Y) ≤ H(Y | X)"
     ],
-    why: "Дополнительное знание не может увеличить неопределённость: H(Y|X) ≤ H(Y)."
+    why: "Дополнительное знание не может увеличить неопределённость: H(Y|X) ≤ H(Y), а H(Y|X,Z) ≤ H(Y|X)."
   },
   {
     id: 48,
-    q: "When is conditional entropy H(Y|X) equal to H(Y)?",
+    q: "Under which condition does H(Y | X) = H(Y) hold?",
     correct: "When X and Y are independent.",
     wrong: [
       "When Y is a deterministic function of X.",
       "When X is a deterministic function of Y.",
-      "When H(X) = 0."
+      "When X and Y have the same entropy value."
     ],
-    why: "Если X и Y независимы, знание X ничего не даёт про Y, поэтому H(Y|X)=H(Y)."
+    why: "Если X и Y независимы, знание X ничего не даёт про Y, поэтому H(Y|X) = H(Y)."
   },
   {
     id: 49,
-    q: "What is the Independence Bound for Entropy?",
-    correct: "H(X1,...,Xn) ≤ Σ H(Xi), with equality if and only if the variables are mutually independent.",
+    q: "Which inequality is the independence bound for entropy?",
+    correct: "H(X1,…,Xn) ≤ Σ_i H(Xi)",
     wrong: [
-      "H(X1,...,Xn) ≥ Σ H(Xi), with equality for independent variables.",
-      "H(X1,...,Xn) = Σ H(Xi) for every joint distribution.",
-      "H(X1,...,Xn) ≤ max H(Xi)."
+      "H(X1,…,Xn) ≥ Σ_i H(Xi)",
+      "H(X1,…,Xn) ≤ max_i H(Xi)",
+      "H(X1,…,Xn) ≤ min_i H(Xi)"
     ],
-    why: "Совместная энтропия не превосходит суммы энтропий; равенство — ровно для взаимно независимых переменных."
+    why: "Совместная энтропия не превосходит суммы энтропий: H(X1,…,Xn) ≤ Σ H(Xi), равенство — ровно для взаимно независимых переменных."
   },
   {
     id: 50,
-    q: "When does joint entropy equal the sum of individual entropies?",
+    q: "When does H(X1, …, Xn) = Σ H(Xi) hold?",
     correct: "When the variables are mutually independent.",
     wrong: [
       "When the variables are pairwise independent only.",
-      "When all variables are uniform.",
-      "When the variables form a Markov chain."
+      "When each variable is uniform on a binary alphabet.",
+      "When the variables form a Markov chain in order."
     ],
-    why: "H(X1,...,Xn)=ΣH(Xi) достигается тогда и только тогда, когда переменные взаимно независимы."
+    why: "Равенство в независимостной границе достигается тогда и только тогда, когда переменные взаимно независимы."
   },
   {
     id: 51,
     q: "What is the main idea of the data processing theorem?",
-    correct: "Deterministic processing of data cannot increase the information it contains: if X→Y→Z, then I(X;Z) ≤ I(X;Y).",
+    correct: "Processing data deterministically cannot increase the mutual information it carries about the source.",
     wrong: [
-      "Processing data always increases mutual information.",
-      "Mutual information is preserved under any function.",
-      "The entropy of the output is always greater than the entropy of the input."
+      "Processing data deterministically always preserves all mutual information about the source.",
+      "Processing data can increase mutual information by creating new information about the source.",
+      "Processing data increases mutual information only when the processing is randomized."
     ],
-    why: "Обработка данных не создаёт новую информацию о первоисточнике: взаимная информация может только уменьшаться."
+    why: "Обработка данных не создаёт новую информацию о первоисточнике: в цепи X → Y → Z выполняется I(X; Z) ≤ I(X; Y)."
   },
   {
     id: 52,
-    q: "According to the data processing theorem, what happens to mutual information after further processing?",
-    correct: "It cannot increase; it can only stay the same or decrease.",
+    q: "For a Markov chain X → Y → Z, which relation holds for all such chains?",
+    correct: "I(X; Z) ≤ I(X; Y) for all such chains",
     wrong: [
-      "It always increases.",
-      "It doubles with each processing step.",
-      "It becomes zero after any processing."
+      "I(X; Z) ≥ I(X; Y) for all such chains",
+      "I(X; Y) ≤ I(Y; Z) for all such chains",
+      "I(X; Y) = I(X; Z) for all such chains"
     ],
-    why: "В цепи X→Y→Z выполняется I(X;Z) ≤ I(X;Y): обработка не добавляет информации."
+    why: "Обработка данных не увеличивает взаимную информацию: I(X; Z) ≤ I(X; Y), равенство возможно, только если Z сохраняет всю информацию об X, содержащуюся в Y."
   },
   {
     id: 53,
-    q: "What is the maximum entropy of a random variable with a finite alphabet?",
-    correct: "log |X| (log2 |X| bits), achieved by the uniform distribution.",
+    q: "What is the maximum entropy of a random variable X with alphabet size |X| = M?",
+    correct: "log2 M bits, achieved by the uniform distribution.",
     wrong: [
-      "|X| bits, achieved by any distribution.",
-      "log(|X|−1) bits, achieved by the uniform distribution.",
-      "It is unbounded for a finite alphabet."
+      "log2(M − 1) bits, achieved by the uniform distribution.",
+      "M bits, achieved by the uniform distribution over M symbols.",
+      "log2 M bits, achieved by any distribution with full support."
     ],
-    why: "Максимум энтропии на конечном алфавите равен log |X| и достигается при равномерном распределении."
+    why: "Максимум энтропии на конечном алфавите равен log2 M и достигается только при равномерном распределении."
   },
   {
     id: 54,
-    q: "When does a random variable reach its maximum entropy?",
-    correct: "When X is uniformly distributed over its alphabet.",
+    q: "Which distribution maximizes entropy over a fixed finite alphabet?",
+    correct: "The uniform distribution, assigning equal probability to every symbol.",
     wrong: [
-      "When one outcome has probability 1.",
-      "When the distribution is binary with p = 1/4.",
-      "When X is independent of another variable."
+      "The distribution concentrated on the single most likely symbol.",
+      "The binary distribution with success probability p = 1/4.",
+      "A geometric distribution with decreasing probabilities over the symbols."
     ],
     why: "Равномерное распределение максимизирует энтропию при фиксированном алфавите."
   },
   {
     id: 55,
-    q: "What is Fano's inequality mainly used for?",
-    correct: "To derive lower bounds on the error probability of guessing X from Y, e.g. in converse proofs.",
+    q: "Let P_e = Pr[X ≠ g(Y)] be the error probability of a decoder g. Which inequality is Fano's?",
+    correct: "H(X | Y) ≤ h(P_e) + P_e log2(|X| − 1)",
     wrong: [
-      "To compute the exact capacity of a channel.",
-      "To construct optimal prefix codes.",
-      "To prove that mutual information is symmetric."
+      "H(X | Y) ≥ h(P_e) + P_e log2(|X| − 1)",
+      "H(X | Y) ≤ h(P_e) − P_e log2(|X| − 1)",
+      "H(X | Y) ≤ h(P_e) + (1 − P_e) log2(|X| − 1)"
     ],
-    why: "Неравенство Фано связывает условную энтропию с вероятностью ошибки и используется в доказательствах обратных теорем."
+    why: "Неравенство Фано: H(X|Y) ≤ h(P_e) + P_e log(|X|−1), где h — бинарная энтропия. Используется в доказательствах обратных теорем."
   },
   {
     id: 56,
-    q: "What does a deterministic random variable have in terms of entropy?",
-    correct: "Zero entropy.",
-    wrong: ["One bit of entropy.", "log |X| bits of entropy.", "Entropy equal to its mean."],
-    why: "Если значение случайной величины известно заранее, неопределённости нет: H(X)=0."
+    q: "A binary random variable X takes value 1 with probability 0.25. What is H(X) in bits?",
+    correct: "0.811 bits",
+    wrong: ["0.500 bits", "0.250 bits", "1.000 bits"],
+    why: "H(X) = h(0.25) = −0.25 log2 0.25 − 0.75 log2 0.75 ≈ 0.811 бита."
   },
   {
     id: 57,
-    q: "What is the entropy rate of an information source?",
-    correct: "The limit of (1/n)H(X1,...,Xn): the average entropy per symbol of the source.",
+    q: "How is the entropy rate of a discrete source {Xi} defined?",
+    correct: "The limit of (1/n) H(X1, …, Xn) as n → ∞.",
     wrong: [
-      "The entropy of the first symbol H(X1).",
-      "The maximum entropy over all symbols.",
-      "The number of symbols produced per second."
+      "The limit of H(X1, …, Xn) as n → ∞.",
+      "The maximum of (1/n) H(X1, …, Xn) over all n.",
+      "The entropy H(X1) of the very first source symbol."
     ],
-    why: "Энтропийная скорость источника — предел средней энтропии на один символ."
+    why: "Энтропийная скорость источника — предел средней энтропии на один символ: lim (1/n) H(X1,…,Xn)."
   },
   {
     id: 58,
     q: "What does it mean for an information source to be stationary?",
-    correct: "Its joint distribution is invariant under time shifts: P(X1,...,Xn)=P(X_{1+k},...,X_{n+k}).",
+    correct: "Its finite-dimensional distributions are invariant under time shifts.",
     wrong: [
-      "Its output symbols are independent and identically distributed.",
-      "Its entropy rate is zero.",
-      "Its alphabet does not change over time."
+      "Its consecutive symbols are independent and identically distributed.",
+      "Its entropy rate is zero and its alphabet never changes with time.",
+      "Its output becomes deterministic after some finite number of symbols."
     ],
-    why: "Стационарность — инвариантность вероятностных распределений относительно сдвига по времени."
+    why: "Стационарность — инвариантность всех конечномерных распределений относительно сдвига по времени; независимые одинаково распределённые символы — лишь частный случай."
   },
   {
     id: 59,
-    q: "What is the main purpose of an information diagram?",
-    correct: "To visualize Shannon's information measures as sets and their intersections in a Venn-like diagram.",
+    q: "What is an information diagram used for?",
+    correct: "Representing Shannon measures as an additive signed measure on sets and intersections.",
     wrong: [
-      "To draw the block diagram of a communication system.",
-      "To show the flow of bits through a channel.",
-      "To represent the state transition diagram of a Markov chain."
+      "Representing the block diagram of a communication system and its main components.",
+      "Representing the state transitions of a Markov chain as a labeled directed graph.",
+      "Representing the flow of bits through a source encoder, channel, and decoder."
     ],
-    why: "Информационная диаграмма представляет меры Шеннона как меры множеств и их пересечений."
+    why: "Информационная диаграмма представляет меры Шеннона как аддитивную знаковую меру на множествах и их пересечениях (аналог диаграмм Венна)."
   },
   {
     id: 60,
-    q: "What set operation corresponds to the comma between random variables in information theory?",
-    correct: "Union of sets.",
-    wrong: ["Intersection of sets.", "Set difference.", "Complement of a set."],
-    why: "В информационных диаграммах запятая соответствует объединению множеств."
+    q: "In the I-measure, what does the union of the sets X and Y represent?",
+    correct: "The joint entropy H(X, Y) of the pair.",
+    wrong: [
+      "The mutual information I(X; Y) shared by both.",
+      "The sum H(X) + H(Y) of the two marginal entropies.",
+      "The conditional entropy H(X | Y) of X given Y."
+    ],
+    why: "В информационной диаграмме объединение множеств соответствует совместной энтропии: μ(X ∪ Y) = H(X, Y)."
   },
   {
     id: 61,
-    q: "What set operation corresponds to the semicolon between random variables in information theory?",
-    correct: "Intersection of sets.",
-    wrong: ["Union of sets.", "Set difference.", "Symmetric difference of sets."],
-    why: "В информационных диаграммах точка с запятой соответствует пересечению множеств."
+    q: "In an information diagram, what does the semicolon in I(X; Y) correspond to?",
+    correct: "Intersection of the sets X and Y.",
+    wrong: [
+      "Union of the sets X and Y.",
+      "Set difference X minus Y.",
+      "Symmetric difference of X and Y."
+    ],
+    why: "В информационных диаграммах запятая соответствует объединению множеств, а точка с запятой — пересечению."
   },
   {
     id: 62,
-    q: "How is mutual information between two random variables represented in set theory?",
-    correct: "The intersection of the sets representing X and Y: I(X;Y)=μ(X∩Y).",
+    q: "How is mutual information I(X; Y) represented in an information diagram?",
+    correct: "As the measure of the intersection: I(X; Y) = μ(X ∩ Y).",
     wrong: [
-      "The union: I(X;Y)=μ(X∪Y).",
-      "The difference: I(X;Y)=μ(X\\Y).",
-      "The complement: I(X;Y)=μ((X∪Y)^c)."
+      "As the measure of the union: I(X; Y) = μ(X ∪ Y).",
+      "As the measure of the difference: I(X; Y) = μ(X \\ Y).",
+      "As the measure of the symmetric difference: I(X; Y) = μ(X △ Y)."
     ],
     why: "В информационной диаграмме взаимная информация — мера пересечения множеств X и Y."
   },
   {
     id: 63,
     q: "What is the main purpose of introducing the I-measure?",
-    correct: "To assign a signed measure to the information diagram so that set expressions correspond exactly to Shannon information measures.",
+    correct: "To make set expressions on an information diagram equal the corresponding Shannon measures.",
     wrong: [
-      "To measure the physical energy of a signal.",
-      "To count the number of codewords in a prefix code.",
-      "To estimate the error probability of a channel."
+      "To measure the physical energy that a signal carries while passing through a channel.",
+      "To count the number of codewords available at each depth of a prefix code tree.",
+      "To estimate the error probability of a channel code from its block length and rate."
     ],
     why: "I-мера формализует информационные диаграммы: операции над множествами соответствуют выражениям из мер Шеннона."
   },
   {
     id: 64,
-    q: "What does the inclusion-exclusion formula calculate?",
-    correct: "The measure of a union expressed through sums and differences of intersections, e.g. μ(X∪Y)=μ(X)+μ(Y)−μ(X∩Y).",
+    q: "Which formula expresses the inclusion–exclusion property of the I-measure for two sets?",
+    correct: "μ(X ∪ Y) = μ(X) + μ(Y) − μ(X ∩ Y)",
     wrong: [
-      "The measure of an intersection expressed as a product of measures.",
-      "The entropy of a sum of independent variables.",
-      "The probability of a union of disjoint events."
+      "μ(X ∪ Y) = μ(X) + μ(Y) + μ(X ∩ Y)",
+      "μ(X ∪ Y) = μ(X) − μ(Y) + μ(X ∩ Y)",
+      "μ(X ∪ Y) = μ(X) · μ(Y) − μ(X ∩ Y)"
     ],
-    why: "Формула включений-исключений выражает меру объединения через меры пересечений."
+    why: "Мера объединения равна сумме мер минус мера пересечения; на этом основаны вычисления по информационным диаграммам."
   },
   {
     id: 65,
     q: "What does it mean for the I-measure to be consistent with Shannon's information measures?",
-    correct: "Its values on set expressions equal the corresponding Shannon measures, e.g. μ(X)=H(X) and μ(X∩Y)=I(X;Y).",
+    correct: "μ(X) = H(X), μ(X ∩ Y) = I(X; Y), and μ(X ∪ Y) = H(X, Y)",
     wrong: [
-      "It assigns equal measure to all atoms.",
-      "It is always nonnegative for any number of variables.",
-      "It ignores conditional measures."
+      "μ(X) = H(X), μ(X ∩ Y) = H(X, Y), and μ(X ∪ Y) = I(X; Y)",
+      "μ(X) = I(X; Y), μ(X ∩ Y) = H(X), and μ(X ∪ Y) = H(X | Y)",
+      "μ(X) = H(X | Y), μ(X ∩ Y) = I(X; Y), and μ(X ∪ Y) = H(X) + H(Y)"
     ],
-    why: "Согласованность означает, что мера каждого множества и пересечения совпадает с нужной информационной мерой."
+    why: "Согласованность означает, что мера каждого множества и пересечения совпадает с нужной информационной мерой: μ(X)=H(X), μ(X∩Y)=I(X;Y), μ(X∪Y)=H(X,Y)."
   },
   {
     id: 66,
-    q: "Is the I-measure always non-negative for two random variables?",
-    correct: "Yes, for two variables all atoms are nonnegative (entropies and mutual information).",
+    q: "Is the I-measure always nonnegative for two random variables?",
+    correct: "Yes, all atoms are nonnegative for any pair of random variables.",
     wrong: [
-      "No, it can be negative even for two variables.",
-      "Only when the variables are independent.",
-      "Only when both variables are uniform."
+      "No, some atoms can already be negative for two variables.",
+      "Only when the two random variables are statistically independent.",
+      "Only when both variables are uniform over their alphabets."
     ],
     why: "Для двух переменных атомы равны H(X|Y), I(X;Y) и H(Y|X) и все неотрицательны. Отрицательные атомы появляются начиная с трёх переменных."
   },
   {
     id: 67,
-    q: "What is the main purpose of information diagrams?",
-    correct: "To derive and check information identities and inequalities visually, using set-theoretic reasoning.",
+    q: "Which task can information diagrams help with most directly?",
+    correct: "Deriving and checking information identities and inequalities via set-theoretic reasoning.",
     wrong: [
-      "To compute the Fourier transform of a signal.",
-      "To design error-correcting codes.",
-      "To prove the sampling theorem."
+      "Computing the Fourier transform and the exact bandwidth of a continuous-time signal.",
+      "Constructing optimal error-correcting channel codes with a prescribed minimum distance.",
+      "Proving the Nyquist–Shannon sampling theorem for arbitrary bandlimited continuous signals."
     ],
-    why: "Информационные диаграммы позволяют выводить и проверять тождества и неравенства для мер Шеннона."
+    why: "Информационные диаграммы позволяют выводить и проверять тождества и неравенства для мер Шеннона средствами теории множеств."
   },
   {
     id: 68,
-    q: "What happens to the I-measure for random variables forming a Markov chain?",
-    correct: "The atom corresponding to I(X;Z|Y) vanishes (X∩Z outside Y has zero measure), simplifying the diagram.",
+    q: "For a Markov chain X → Y → Z, what happens in the information diagram?",
+    correct: "The atom μ(X ∩ Z \\ Y) = I(X; Z | Y) becomes zero.",
     wrong: [
-      "All atoms of the diagram become zero.",
-      "The I-measure becomes negative.",
-      "Nothing changes; Markov chains have no effect on the I-measure."
+      "The atom μ(X ∩ Y \\ Z) = I(X; Y | Z) becomes zero.",
+      "Every atom involving X, Y, and Z vanishes simultaneously.",
+      "The I-measure becomes negative on the region X ∩ Z."
     ],
-    why: "Для цепи X→Y→Z выполняется I(X;Z|Y)=0, поэтому соответствующий атом диаграммы равен нулю."
+    why: "Для цепи X → Y → Z выполняется I(X; Z | Y) = 0, поэтому соответствующий атом диаграммы (X ∩ Z вне Y) равен нулю."
   },
   {
     id: 69,
-    q: "What is required to achieve perfect secrecy in a cryptosystem?",
-    correct: "The ciphertext must reveal no information about the message: H(M|C)=H(M), equivalently I(M;C)=0.",
+    q: "Which condition defines perfect secrecy of a cipher with message M, key K, and ciphertext C?",
+    correct: "I(M; C) = 0",
     wrong: [
-      "The key must be longer than the message.",
-      "The ciphertext must be shorter than the message.",
-      "The encryption algorithm must be public."
+      "H(C) = H(M)",
+      "H(K) = H(M)",
+      "H(M | C) = 0"
     ],
-    why: "Совершенная секретность означает, что шифртекст не уменьшает неопределённость сообщения."
+    why: "Совершенная секретность означает, что шифртекст не даёт информации о сообщении: I(M;C) = 0, то есть H(M|C) = H(M)."
   },
   {
     id: 70,
-    q: "What does Shannon's Perfect Secrecy Theorem state about the key?",
-    correct: "The key entropy must be at least the message entropy: H(K) ≥ H(M).",
+    q: "What does Shannon's perfect secrecy theorem require of the key entropy?",
+    correct: "H(K) ≥ H(M)",
     wrong: [
-      "The key entropy must be at most the message entropy: H(K) ≤ H(M).",
-      "The key must be as long as the ciphertext.",
-      "The key must be independent of the message but may have zero entropy."
+      "H(K) ≤ H(M)",
+      "H(K) = H(C)",
+      "H(K) ≥ H(C)"
     ],
     why: "Для совершенной секретности необходимо H(K) ≥ H(M); одноразовый блокнот достигает равенства."
   },
   {
     id: 71,
-    q: "What does the Imperfect Secrecy Theorem describe?",
-    correct: "It bounds message equivocation by key entropy: H(K) ≥ H(M|C) = H(M) − I(M;C).",
+    q: "Which inequality describes the imperfect secrecy theorem (equivocation bound)?",
+    correct: "H(K) ≥ H(M | C)",
     wrong: [
-      "It states that H(K) ≤ H(M|C) for every cipher.",
-      "It states that imperfect secrecy is impossible.",
-      "It states that the ciphertext entropy equals the key entropy."
+      "H(K) ≤ H(M | C)",
+      "H(K) ≥ I(M; C)",
+      "H(K) ≤ H(M) − H(C)"
     ],
-    why: "Теорема о несовершенной секретности: энтропия ключа не меньше остаточной неопределённости сообщения при известном шифртексте."
+    why: "Теорема о несовершенной секретности: энтропия ключа не меньше остаточной неопределённости сообщения при известном шифртексте, H(K) ≥ H(M|C)."
   },
   {
     id: 72,
     q: "What are Shannon-type inequalities?",
-    correct: "Linear inequalities among Shannon measures implied by the nonnegativity of entropy and conditional mutual information.",
+    correct: "Linear inequalities implied only by the nonnegativity of Shannon's basic measures.",
     wrong: [
-      "Inequalities that hold only for Gaussian distributions.",
-      "Inequalities involving the physical energy of signals.",
-      "Inequalities that characterize all error-correcting codes."
+      "Inequalities that hold only for Gaussian random variables and channels.",
+      "Inequalities involving the physical energy of signals and their bandwidth.",
+      "Inequalities that characterize the minimum distance of error-correcting codes."
     ],
-    why: "Шенноновские неравенства следуют из базовых неравенств неотрицательности информационных мер."
+    why: "Шенноновские неравенства следуют из базовых неравенств неотрицательности информационных мер (энтропии, условной энтропии, взаимной информации)."
   },
   {
     id: 73,
-    q: "What is a source code in information theory?",
-    correct: "A mapping from source messages (or blocks) to finite strings over a code alphabet.",
+    q: "What is the main difference between a source code and a channel code?",
+    correct: "A source code compresses messages; a channel code adds redundancy against noise.",
     wrong: [
-      "A mapping from channel inputs to outputs.",
-      "A probability distribution on the source alphabet.",
-      "A procedure for encrypting messages."
+      "A source code adds redundancy against noise; a channel code compresses messages.",
+      "A source code uses only binary symbols; a channel code uses any channel alphabet.",
+      "A source code is always lossy; a channel code is always lossless and linear."
     ],
-    why: "Код источника сопоставляет сообщениям (или блокам) кодовые слова над кодовым алфавитом."
+    why: "Кодер источника устраняет избыточность (сжатие), а кодер канала добавляет управляемую избыточность для защиты от ошибок."
   },
   {
     id: 74,
-    q: "What does it mean for a code to be uniquely decodable?",
-    correct: "Every finite string over the code alphabet is the encoding of at most one source sequence.",
+    q: "What does it mean for a source code to be uniquely decodable?",
+    correct: "Every finite string of codewords corresponds to at most one source sequence.",
     wrong: [
-      "No codeword is a prefix of another codeword.",
-      "Every source message has exactly one codeword.",
-      "The code has the minimum possible expected length."
+      "No codeword in the code may be a prefix of any other codeword in the codebook.",
+      "Every source message is assigned exactly one codeword of the same fixed length.",
+      "The code minimizes the expected codeword length among all possible source codes."
     ],
     why: "Однозначная декодируемость: никакая последовательность кодовых слов не может быть прочитана двумя разными способами."
   },
   {
     id: 75,
-    q: "What does the Kraft inequality determine?",
-    correct: "A necessary and sufficient condition for the existence of a prefix code with given codeword lengths: Σ D^{−l_i} ≤ 1.",
-    wrong: [
-      "A necessary and sufficient condition for a code to be uniquely decodable: Σ D^{−l_i} = 1.",
-      "An inequality relating entropy to mutual information.",
-      "A bound on the error probability of a channel code."
-    ],
-    why: "Неравенство Крафта характеризует длины кодовых слов префиксных кодов над алфавитом размера D."
+    q: "For which set of binary codeword lengths does a prefix code exist?",
+    correct: "1, 2, 3, 3",
+    wrong: ["1, 2, 2, 2", "1, 1, 3, 3", "2, 2, 2, 2, 2"],
+    why: "По неравенству Крафта нужно Σ 2^{−l_i} ≤ 1. Для (1,2,3,3): ½+¼+⅛+⅛ = 1 — код существует; остальные наборы дают 1.25 > 1."
   },
   {
     id: 76,
-    q: "What is the expected length of a code?",
-    correct: "Σ p_i l_i, the average number of code symbols per source symbol.",
+    q: "What is the expected codeword length L of a source code with probabilities p_i and lengths l_i?",
+    correct: "L = Σ_i p_i l_i",
     wrong: [
-      "Σ l_i, the sum of all codeword lengths.",
-      "max l_i, the length of the longest codeword.",
-      "Σ p_i / l_i, the average probability per code symbol."
+      "L = Σ_i l_i",
+      "L = Σ_i p_i / l_i",
+      "L = max_i l_i"
     ],
-    why: "Средняя длина кода — взвешенная по вероятностям сумма длин кодовых слов."
+    why: "Средняя длина кода — взвешенная по вероятностям сумма длин кодовых слов: L = Σ p_i l_i."
   },
   {
     id: 77,
-    q: "What does the entropy bound state about a uniquely decodable code?",
-    correct: "For any uniquely decodable code, L ≥ H(X) (in bits); entropy is a lower bound on average length.",
+    q: "What does the entropy bound say about any uniquely decodable code?",
+    correct: "Its expected length satisfies L ≥ H_D(X) in D-ary symbols.",
     wrong: [
-      "L ≤ H(X) for every uniquely decodable code.",
-      "L = H(X) for every prefix code.",
-      "L ≥ log |X| for every code."
+      "Its expected length satisfies L ≤ H_D(X) in D-ary symbols.",
+      "Its expected length always equals H_D(X) for every source.",
+      "Its expected length satisfies L ≥ log_D |X| for every source."
     ],
-    why: "Средняя длина любого однозначно декодируемого кода не меньше энтропии источника."
+    why: "Средняя длина любого однозначно декодируемого кода не меньше энтропии источника: L ≥ H_D(X)."
   },
   {
     id: 78,
-    q: "What is the redundancy of a uniquely decodable code?",
-    correct: "L − H(X), the excess of average code length over entropy.",
+    q: "How is the redundancy of a uniquely decodable code defined?",
+    correct: "The difference L − H_D(X) between average length and entropy.",
     wrong: [
-      "H(X) − L, the shortfall of entropy below average length.",
-      "L / H(X), the relative code length.",
-      "The number of unused codewords."
+      "The difference H_D(X) − L between entropy and average length.",
+      "The ratio L / H_D(X) of average length to source entropy.",
+      "The number of codewords whose lengths exceed the entropy bound."
     ],
-    why: "Избыточность кода — разность между средней длиной и энтропией."
+    why: "Избыточность кода — превышение средней длины над энтропией: L − H_D(X) ≥ 0."
   },
   {
     id: 79,
     q: "What is a prefix code?",
     correct: "A code in which no codeword is a prefix of any other codeword.",
     wrong: [
-      "A code in which every codeword has the same length.",
-      "A code that is merely uniquely decodable.",
-      "A code whose codewords are all prefixes of a single string."
+      "A code in which all codewords have exactly the same length in symbols.",
+      "A code that is uniquely decodable but not necessarily instantaneous.",
+      "A code in which every codeword is a prefix of one fixed infinite string."
     ],
     why: "Префиксный код: ни одно кодовое слово не является началом другого кодового слова."
   },
   {
     id: 80,
-    q: "Why can prefix codes be decoded instantaneously?",
-    correct: "Because no codeword is a prefix of another, the decoder can recognize the end of each codeword as soon as it is read.",
+    q: "Why can a prefix code be decoded instantaneously, symbol by symbol?",
+    correct: "No codeword is a prefix of another, so the end of each codeword is recognized at once.",
     wrong: [
-      "Because all codewords have equal length.",
-      "Because the code is optimal.",
-      "Because the source is memoryless."
+      "All codewords have equal length, so the decoder knows exactly where each codeword ends.",
+      "The code is optimal, so the decoder can reconstruct every symbol without any delay.",
+      "The source is memoryless, so the decoder can guess each codeword without waiting."
     ],
     why: "Как только прочитано кодовое слово, его нельзя спутать с началом более длинного, поэтому конец слова определяется сразу."
   },
   {
     id: 81,
     q: "What is the reaching probability of an internal node in a prefix code tree?",
-    correct: "The sum of the probabilities of all leaves in the subtree rooted at that node.",
+    correct: "The sum of probabilities of all leaves in the subtree rooted at that node.",
     wrong: [
-      "The probability of the most likely leaf below the node.",
-      "The number of leaves below the node divided by the alphabet size.",
-      "The depth of the node in the tree."
+      "The probability of the single most likely leaf below that internal node.",
+      "The number of leaves below the node divided by the total number of leaves.",
+      "The depth of the node in the tree divided by the maximum leaf depth."
     ],
     why: "Вероятность достижения узла равна сумме вероятностей всех листьев в его поддереве."
   },
   {
     id: 82,
-    q: "When is an internal node called balanced?",
-    correct: "Its two children have equal reaching probabilities (each equal to half the node's probability).",
+    q: "When is an internal node of a prefix code tree called balanced?",
+    correct: "When its two children have equal reaching probabilities.",
     wrong: [
-      "Its two children have equal depth.",
-      "It has the maximum number of leaves.",
-      "Its reaching probability equals 1/2 of the whole tree."
+      "When the two subtrees below it contain the same number of leaves.",
+      "When its reaching probability is exactly 1/2 of the whole tree.",
+      "When all leaves below it have equal probabilities and equal depths."
     ],
     why: "Сбалансированный узел делит свою вероятность между двумя потомками поровну."
   },
   {
     id: 83,
-    q: "How is the total redundancy of a prefix code related to local redundancies?",
-    correct: "The total redundancy is the weighted sum of local redundancies, weighted by the reaching probabilities of the internal nodes.",
+    q: "How is the total redundancy of a binary prefix code decomposed over its internal nodes?",
+    correct: "As a weighted sum of local redundancies, weighted by reaching probabilities.",
     wrong: [
-      "It is the maximum of the local redundancies.",
-      "It is the sum of local redundancies without weights.",
-      "It is always zero if the code is a prefix code."
+      "As the largest local redundancy among all internal nodes of the code tree.",
+      "As the unweighted sum of local redundancies over all internal nodes of the tree.",
+      "As the product of local redundancies over all internal nodes of the tree."
     ],
-    why: "Избыточность префиксного кода раскладывается по внутренним узлам: R = Σ p(v) · r(v)."
+    why: "Избыточность префиксного кода раскладывается по внутренним узлам: R = Σ_v p(v) · r(v)."
   },
   {
     id: 84,
-    q: "When does a prefix code achieve the entropy bound?",
-    correct: "When every codeword length satisfies l_i = −log_D p_i, i.e. the probabilities are negative powers of D.",
+    q: "When does a prefix code achieve the entropy bound L = H_D(X)?",
+    correct: "When p_i = D^{−l_i} for every symbol i, i.e. l_i = −log_D p_i.",
     wrong: [
-      "When all codewords have the same length.",
-      "When the code is uniquely decodable but not prefix.",
-      "When the source alphabet is binary."
+      "When p_i = 2^{−l_i} for every symbol i, even if D ≠ 2.",
+      "When l_i = −log_D p_i holds only for the most probable symbol.",
+      "When all codewords have equal length, whatever the probabilities p_i are."
     ],
-    why: "Равенство L=H достигается, когда длины кодовых слов точно равны −log_D p_i."
+    why: "Равенство L = H_D(X) достигается, когда вероятности являются целыми неотрицательными степенями D и длины точно равны −log_D p_i."
   },
   {
     id: 85,
-    q: "What does a typical sequence represent in information theory?",
-    correct: "A sequence whose empirical distribution is close to the source distribution (or whose per-symbol log-probability is close to −H).",
+    q: "What characterizes a typical sequence x^n of a source?",
+    correct: "Its empirical distribution is close to the source distribution, or −(1/n) log P(x^n) ≈ H.",
     wrong: [
-      "A sequence that contains every symbol exactly once.",
-      "A sequence with the highest probability among all sequences.",
-      "A sequence generated by a deterministic source."
+      "It contains every alphabet symbol exactly once and therefore has the highest probability.",
+      "It is the single most probable sequence among all possible sequences of length n.",
+      "It can be produced only by a deterministic source whose entropy rate equals zero."
     ],
-    why: "Типичная последовательность отражает вероятностную структуру источника: её эмпирическое распределение близко к истинному."
+    why: "Типичная последовательность отражает вероятностную структуру источника: её эмпирическое распределение близко к истинному, а −(1/n) log P(x^n) близко к H."
   },
   {
     id: 86,
-    q: "What is the main purpose of the encoder in a source block code?",
-    correct: "To map each source block to a codeword (index) that represents it.",
+    q: "What is the main role of the encoder in a source block code?",
+    correct: "To map each source block to an index or codeword representing that block.",
     wrong: [
-      "To add redundancy for error correction.",
-      "To modulate the signal for transmission.",
-      "To estimate the channel noise."
+      "To add redundancy to each block so that channel errors can be corrected.",
+      "To modulate each source block into a waveform suitable for the channel.",
+      "To estimate the noise level of the channel before each transmitted block."
     ],
     why: "Кодер источника сопоставляет блокам источника кодовые слова; добавление избыточности для защиты от ошибок — задача канального кодера."
   },
   {
     id: 87,
-    q: "When does a decoding error occur in a source block code?",
-    correct: "When the decoded block differs from the original source block.",
+    q: "What constitutes a decoding error in a source block code?",
+    correct: "The decoded block differs from the original source block.",
     wrong: [
-      "When the encoder uses a codeword longer than the entropy.",
-      "When the code is not a prefix code.",
-      "When the channel capacity is exceeded."
+      "The encoder uses a codeword longer than the source entropy.",
+      "The code is not a prefix code, so decoding is not instantaneous.",
+      "The transmission rate exceeds the capacity of the channel used."
     ],
-    why: "Ошибка декодирования — это несовпадение восстановленного блока с исходным."
+    why: "Ошибка декодирования — несовпадение восстановленного блока с исходным блоком источника."
   },
   {
     id: 88,
-    q: "What is strong typicality based on?",
-    correct: "The empirical distribution of the sequence being close to the true distribution in the L∞ (componentwise) sense, with zero-probability symbols excluded.",
+    q: "What is strong typicality of a sequence x^n based on?",
+    correct: "Empirical frequencies close to true probabilities in L∞, excluding zero-probability symbols.",
     wrong: [
-      "Only the probability of the sequence being close to 2^{−nH}.",
-      "The sequence having no repeated symbols.",
-      "The sequence being generated by a uniform distribution."
+      "The probability of the sequence being close to 2^{−nH} on the logarithmic scale.",
+      "The sequence containing no repeated symbols and having a perfectly uniform empirical distribution.",
+      "The sequence being generated by a source whose alphabet is continuous rather than finite."
     ],
-    why: "Сильная типичность требует, чтобы эмпирические частоты всех символов были близки к вероятностям."
+    why: "Сильная типичность требует, чтобы эмпирические частоты всех символов с P(a) > 0 были близки к P(a), а символы с P(a) = 0 не встречались."
   },
   {
     id: 89,
     q: "What is the main difference between weak and strong typicality?",
-    correct: "Weak typicality controls the average log-probability; strong typicality controls the empirical distribution itself. Strong implies weak.",
+    correct: "Weak typicality constrains average log-probability; strong constrains empirical frequencies.",
     wrong: [
-      "Strong typicality is weaker than weak typicality.",
-      "They are equivalent for all sources.",
-      "Weak typicality requires a finite alphabet, strong does not."
+      "Strong typicality constrains average log-probability; weak constrains empirical frequencies.",
+      "Weak typicality requires a finite alphabet, whereas strong typicality allows a continuous one.",
+      "They are equivalent for every source, differing only in how the typical set is named."
     ],
-    why: "Слабая типичность — про среднее −(1/n)log P(x^n), сильная — про сходимость эмпирического распределения."
+    why: "Слабая типичность — про среднее −(1/n) log P(x^n), сильная — про сходимость эмпирических частот; для конечного алфавита сильная типичность влечёт слабую."
   },
   {
     id: 90,
-    q: "Which alphabet can be used for strong typicality?",
-    correct: "A finite (discrete) alphabet.",
+    q: "For which type of alphabet is strong typicality defined?",
+    correct: "A finite alphabet with a fixed probability distribution.",
     wrong: [
-      "Any continuous alphabet.",
-      "Only a binary alphabet.",
-      "Only an alphabet with uniform probabilities."
+      "Any continuous alphabet with a probability density function.",
+      "Only a binary alphabet with equal symbol probabilities.",
+      "An alphabet whose symbols all have distinct probabilities."
     ],
     why: "Сильная типичность определяется через эмпирические частоты символов, поэтому алфавит должен быть конечным."
   },
   {
     id: 91,
-    q: "What is a Discrete Memoryless Channel (DMC)?",
-    correct: "A channel with finite input and output alphabets and transition probabilities p(y|x) that are memoryless.",
+    q: "What defines a discrete memoryless channel (DMC)?",
+    correct: "Finite input and output alphabets with transition probabilities p(y|x) independent of the past.",
     wrong: [
-      "A channel whose output is a deterministic function of the input.",
-      "A channel with feedback and memory.",
-      "A channel that can transmit only one symbol."
+      "An analog channel with continuous input and output alphabets that has no memory of past symbols.",
+      "A channel with feedback and memory, where the current output depends on all past inputs.",
+      "A channel with finite alphabets that can transmit only a single fixed symbol during its lifetime."
     ],
-    why: "ДКБП задаётся алфавитами входа и выхода и вероятностями перехода p(y|x), не зависящими от предыдущих символов."
+    why: "ДКБП задаётся конечными алфавитами входа и выхода и вероятностями перехода p(y|x), не зависящими от предыдущих символов."
   },
   {
     id: 92,
-    q: "What does the transition probability p(y|x) describe?",
-    correct: "The probability of receiving output y when input x is transmitted.",
+    q: "What does the transition probability p(y | x) of a channel describe?",
+    correct: "The probability of observing output y when input symbol x is transmitted.",
     wrong: [
-      "The probability of transmitting x when y is received.",
-      "The joint probability of x and y.",
-      "The probability that the channel is noiseless."
+      "The probability of transmitting input x when output symbol y is observed.",
+      "The joint probability that input x and output y occur at the same time.",
+      "The probability that the channel is noiseless whenever symbol x is sent."
     ],
     why: "p(y|x) — условная вероятность наблюдать на выходе y при переданном символе x."
   },
   {
     id: 93,
-    q: "What is the memoryless property of a DMC?",
-    correct: "p(y^n|x^n) = ∏_{i=1}^n p(y_i|x_i); each output depends only on the corresponding input.",
+    q: "Which identity expresses the memoryless property of a DMC?",
+    correct: "p(y^n | x^n) = ∏_{i=1}^n p(y_i | x_i)",
     wrong: [
-      "The channel output depends on all past inputs.",
-      "The channel has no transition probabilities.",
-      "The output alphabet equals the input alphabet."
+      "p(y^n | x^n) = Σ_{i=1}^n p(y_i | x_i)",
+      "p(y^n | x^n) = ∏_{i=1}^n p(x_i | y_i)",
+      "p(y^n | x^n) = p(y_1 | x_1) for every n ≥ 1"
     ],
-    why: "В дискретном канале без памяти выход в момент i зависит только от входа в этот момент."
+    why: "В дискретном канале без памяти выход в момент i зависит только от входа в этот момент: p(y^n|x^n) = ∏ p(y_i|x_i)."
   },
   {
     id: 94,
-    q: "What does the direct part of the Channel Coding Theorem state?",
-    correct: "For every rate R < C, there exists a sequence of codes whose maximum error probability tends to zero.",
+    q: "What does the direct part of the channel coding theorem guarantee?",
+    correct: "Every rate R < C is achievable with maximum error probability tending to zero.",
     wrong: [
-      "For every rate R > C, reliable transmission is possible.",
-      "The capacity is achieved only by linear codes.",
-      "Feedback is necessary to achieve capacity."
+      "Every rate R > C is achievable with maximum error probability tending to zero.",
+      "Every rate R < C is achievable only by linear codes with no error probability.",
+      "Every rate R < C is achievable only when noiseless feedback is available."
     ],
-    why: "Прямая часть теоремы: любая скорость ниже пропускной способности достижима с исчезающе малой ошибкой."
+    why: "Прямая часть теоремы: любая скорость ниже пропускной способности достижима с исчезающе малой максимальной вероятностью ошибки."
   },
   {
     id: 95,
-    q: "What does the converse part of the Channel Coding Theorem state?",
-    correct: "For any rate R > C, the error probability cannot be made arbitrarily small; reliable transmission is impossible.",
+    q: "What does the converse part of the channel coding theorem state?",
+    correct: "For any rate R > C, the error probability stays bounded away from zero.",
     wrong: [
-      "For every R < C, the error probability is bounded away from zero.",
-      "Capacity cannot be computed for memoryless channels.",
-      "The average error equals the maximum error for all codes."
+      "For any rate R < C, the error probability stays bounded away from zero.",
+      "For any rate R > C, the error probability can be made arbitrarily small.",
+      "For any rate R > C, capacity becomes infinite with feedback and memory."
     ],
-    why: "Обратная часть: выше пропускной способности надёжная передача невозможна."
+    why: "Обратная часть: выше пропускной способности надёжная передача невозможна — вероятность ошибки не может быть сделана сколь угодно малой."
   },
   {
     id: 96,
-    q: "What is the relationship between average and maximum probability of error?",
-    correct: "The maximum error is at least the average; a small average error implies the existence of a code with maximum error at most about twice the average (by expurgation).",
+    q: "Which statement about the average error P_e,avg and maximum error P_e,max is correct?",
+    correct: "P_e,max ≥ P_e,avg, and discarding the worst half of messages gives P_e,max ≤ 2 P_e,avg.",
     wrong: [
-      "The average error is always greater than the maximum error.",
-      "They are always equal.",
-      "A small maximum error does not imply a small average error."
+      "P_e,max ≤ P_e,avg, and discarding the worst half of messages gives P_e,max ≤ 2 P_e,avg.",
+      "P_e,max ≥ P_e,avg, and discarding the worst half of messages gives P_e,max > 2 P_e,avg.",
+      "P_e,max = P_e,avg for every code, so expurgation never changes the error probability."
     ],
-    why: "P_e,max ≥ P_e,avg; выбрасывая худшую половину сообщений (expurgation), получают код с максимальной ошибкой не более 2P_e,avg."
+    why: "P_e,max ≥ P_e,avg. По неравенству Маркова сообщений с ошибкой ≥ 2P_e,avg не больше половины; отбросив их (expurgation), получаем код с P_e,max ≤ 2P_e,avg."
   },
   {
     id: 97,
     q: "What is the main idea of the random coding scheme?",
-    correct: "Choose codewords independently at random according to an input distribution, analyze the average error, and deduce the existence of a good code.",
+    correct: "Draw codewords independently at random and show that the average error tends to zero.",
     wrong: [
-      "Choose the codebook that minimizes the error by exhaustive search.",
-      "Transmit random noise instead of codewords.",
-      "Use a random key to encrypt every codeword."
+      "Search all possible codebooks exhaustively and pick the one with the smallest error.",
+      "Transmit random noise instead of codewords so that an eavesdropper cannot decode.",
+      "Encrypt every codeword with an independent random secret key before its transmission."
     ],
-    why: "Случайное кодирование — вероятностный метод доказательства существования хорошего кода."
+    why: "Случайное кодирование — вероятностный метод доказательства существования хорошего кода: код выбирается случайно, и оценивается средняя по кодовым словам ошибка."
   },
   {
     id: 98,
-    q: "Why can the random coding theorem guarantee a good code but not necessarily a practical one?",
-    correct: "It is an existence proof (probabilistic method); it does not give an explicit, efficiently encodable/decodable code.",
+    q: "Why does the random coding theorem prove existence of a good code but not give a practical one?",
+    correct: "It only averages the error over random codebooks and gives no efficient encoder or decoder.",
     wrong: [
-      "It requires infinite bandwidth.",
-      "It only works for channels with feedback.",
-      "It proves that no good codes exist."
+      "It assumes infinite bandwidth and therefore cannot be applied to any real physical channel.",
+      "It requires noiseless feedback, which is never available in practical communication systems.",
+      "It shows that good codes exist only for channels whose input alphabet is binary."
     ],
     why: "Теорема гарантирует, что хороший код существует, но не предъявляет его явно и не даёт эффективных алгоритмов кодирования и декодирования."
   },
   {
     id: 99,
-    q: "What is the main purpose of feedback in a communication system?",
-    correct: "It can improve reliability and simplify coding, but it does not increase the capacity of a memoryless channel.",
+    q: "What is the effect of noiseless feedback on the capacity of a memoryless channel?",
+    correct: "It does not increase capacity, though it can simplify coding and improve error behavior.",
     wrong: [
-      "It doubles the capacity of every channel.",
-      "It eliminates all noise from the channel.",
-      "It makes the channel memoryless."
+      "It doubles the capacity of every memoryless channel regardless of its noise level.",
+      "It removes all channel noise, making the capacity equal to the input alphabet size.",
+      "It increases capacity only when the channel has infinitely many input symbols."
     ],
-    why: "Для канала без памяти обратная связь не увеличивает пропускную способность, хотя может улучшать показатели ошибок и упрощать схемы."
+    why: "Для канала без памяти обратная связь не увеличивает пропускную способность, хотя может улучшать показатели ошибок и упрощать схемы кодирования."
   },
   {
     id: 100,
-    q: "What is the main idea of the source-channel separation theorem?",
-    correct: "Source coding and channel coding can be separated without loss: reliable transmission is possible iff the source entropy rate is below the channel capacity.",
+    q: "What does the source–channel separation theorem state for point-to-point communication?",
+    correct: "Separate source and channel codes are optimal whenever the source entropy rate is below capacity.",
     wrong: [
-      "Channel coding must always precede source coding.",
-      "Separation is optimal only for channels with feedback.",
-      "The source entropy rate must exceed the channel capacity."
+      "Separate source and channel codes are optimal only when the channel has noiseless feedback.",
+      "Source coding must follow channel coding, and the source entropy rate must exceed capacity.",
+      "Joint source–channel coding strictly outperforms separate coding at every transmission rate."
     ],
-    why: "Теорема разделения: для точечной связи оптимальны отдельные кодер источника и кодер канала; нужно H(source) < C."
+    why: "Теорема разделения: для точечной связи асимптотически оптимальны отдельные кодер источника и кодер канала при условии H(source) < C."
   },
   {
     id: 101,
-    q: "What is Hamming distortion?",
-    correct: "d(x,x̂)=0 if x=x̂ and 1 otherwise.",
+    q: "Which formula defines the Hamming distortion d(x, x̂)?",
+    correct: "d(x, x̂) = 0 if x = x̂, and d(x, x̂) = 1 if x ≠ x̂",
     wrong: [
-      "d(x,x̂)=|x−x̂| for real-valued symbols.",
-      "d(x,x̂)=log(1+|x−x̂|).",
-      "d(x,x̂)=0 for all x and x̂."
+      "d(x, x̂) = |x − x̂| for all real-valued symbols x and x̂",
+      "d(x, x̂) = (x − x̂)² for all real-valued symbols x and x̂",
+      "d(x, x̂) = log(1 + |x − x̂|) for all real-valued symbols x and x̂"
     ],
     why: "Искажение Хэмминга штрафует на 1 каждый неверно воспроизведённый символ и на 0 — верный."
   },
   {
     id: 102,
-    q: "What does the expected Hamming distortion represent?",
+    q: "What does the expected Hamming distortion represent for a source block?",
     correct: "The average fraction of symbols that are reproduced incorrectly.",
     wrong: [
-      "The maximum number of errors in a block.",
-      "The probability that the whole block is decoded incorrectly.",
-      "The squared error between the source and reproduction."
+      "The probability that the entire source block is decoded incorrectly.",
+      "The maximum number of symbol errors allowed in any single block.",
+      "The mean squared difference between source and reproduction symbols."
     ],
-    why: "Среднее искажение Хэмминга — это средняя доля ошибочных символов."
+    why: "Среднее искажение Хэмминга — это средняя доля ошибочных символов в блоке."
   },
   {
     id: 103,
-    q: "What does it mean for a distortion measure to be normal?",
-    correct: "A distortion measure with d(x,x)=0 for every source symbol x.",
+    q: "What does it mean for a distortion measure d(x, x̂) to be normal?",
+    correct: "It satisfies d(x, x) = 0 for every source symbol x.",
     wrong: [
-      "A distortion measure that is symmetric.",
-      "A distortion measure bounded by 1.",
-      "A distortion measure that is convex."
+      "It satisfies d(x, x̂) = d(x̂, x) for every pair of symbols.",
+      "It satisfies 0 ≤ d(x, x̂) ≤ 1 for every pair of symbols.",
+      "It satisfies the triangle inequality for every triple of symbols."
     ],
-    why: "Нормальная мера искажения не штрафует за точное воспроизведение символа: d(x,x)=0."
+    why: "Нормальная мера искажения не штрафует за точное воспроизведение символа: d(x,x) = 0; симметричность и ограниченность не требуются."
   },
   {
     id: 104,
     q: "What is a single-letter characterization in information theory?",
-    correct: "Expressing a quantity such as capacity or rate-distortion as an optimization over single-symbol distributions, without limits over block length.",
+    correct: "Writing a limit quantity as an optimization over distributions on a single symbol.",
     wrong: [
-      "Describing a code by its shortest codeword.",
-      "A characterization that uses only binary alphabets.",
-      "A formula that depends only on the channel's noise variance."
+      "Describing a source code by the length of its single shortest codeword and its rate.",
+      "A characterization that is valid only for sources and channels with binary alphabets.",
+      "A formula that depends only on the noise variance and the bandwidth of a given channel."
     ],
-    why: "Однобуквенная характеристика сводит задачу к оптимизации по распределению на одном символе, например C = max I(X;Y)."
+    why: "Однобуквенная характеристика сводит задачу к оптимизации по распределению на одном символе, например C = max I(X;Y), без пределов по длине блока."
   },
   {
     id: 105,
-    q: "Why are Blahut-Arimoto algorithms used?",
-    correct: "To compute channel capacity and rate-distortion functions numerically by iterative optimization.",
+    q: "Why are the Blahut–Arimoto algorithms used?",
+    correct: "To compute channel capacity and rate–distortion functions numerically by iteration.",
     wrong: [
-      "To construct Huffman codes.",
-      "To prove the source coding theorem.",
-      "To estimate the entropy of a continuous signal."
+      "To construct optimal Huffman prefix codes for a given source distribution.",
+      "To prove the source coding theorem for sources with memory and feedback.",
+      "To estimate the differential entropy of a continuous-valued random signal."
     ],
-    why: "Алгоритмы Блахута–Аримото итеративно вычисляют пропускную способность канала и функцию скорость-искажение."
+    why: "Алгоритмы Блахута–Аримото итеративно вычисляют пропускную способность канала и функцию скорость–искажение."
   },
   {
     id: 106,
-    q: "What is the main idea of the alternating optimization algorithm?",
-    correct: "Alternately optimize the objective over two sets of variables; each step improves the objective and the algorithm converges to the optimum.",
+    q: "What is the main idea of alternating optimization in information theory?",
+    correct: "Optimize over two variable blocks in turn, each step improving the objective toward the optimum.",
     wrong: [
-      "Optimize one variable once and stop.",
-      "Randomly switch between two unrelated objectives.",
-      "Alternate between encoding and decoding messages."
+      "Optimize one variable block once and stop, since the first step already reaches the optimum.",
+      "Randomly switch between two unrelated objectives until the values stop changing completely.",
+      "Alternate between source encoding and channel decoding at every single transmitted symbol."
     ],
     why: "Поочерёдная оптимизация по двум группам переменных монотонно улучшает целевую функцию и сходится к оптимуму."
   },
   {
     id: 107,
-    q: "Why are continuous-valued channels important in physical communication systems?",
-    correct: "Because physical signals such as voltages and radio waves are continuous-valued, and Gaussian models describe many real channels.",
+    q: "Why are continuous-valued channels important in communication engineering?",
+    correct: "Physical signals are continuous, and Gaussian models fit many real channels well.",
     wrong: [
-      "Because discrete channels cannot transmit information.",
-      "Because continuous channels have infinite capacity.",
-      "Because digital modulation is impossible."
+      "Discrete channels cannot transmit information over any physical medium at all.",
+      "Continuous-valued channels can carry an infinite number of bits per use without any error.",
+      "Digital modulation schemes can only be built for continuous-output channels."
     ],
-    why: "Реальные сигналы непрерывны по амплитуде; гауссовский канал — адекватная модель многих физических каналов."
+    why: "Реальные сигналы непрерывны по амплитуде, а гауссовский канал — адекватная модель многих физических каналов."
   },
   {
     id: 108,
-    q: "What is a Gaussian channel with noise energy N?",
-    correct: "A channel Y = X + Z, where Z is Gaussian noise with variance/energy N and the input has a power constraint.",
+    q: "Which description fits a Gaussian channel with noise energy N and input power limit P?",
+    correct: "Y = X + Z with Z ~ N(0, N) and E[X²] ≤ P.",
     wrong: [
-      "A channel whose noise is uniform on [0,N].",
-      "A channel with no input power constraint.",
-      "A channel with a finite input alphabet."
+      "Y = X + Z with Z uniform on [0, N] and E[X²] ≤ P.",
+      "Y = X + Z with Z ~ N(0, N) but with no constraint on E[X²].",
+      "Y = X + Z with Z ~ N(0, P) and E[X²] ≤ N."
     ],
-    why: "Гауссов канал: Y=X+Z, Z ~ N(0,N), при ограничении на мощность входа E[X²] ≤ P."
+    why: "Гауссов канал: Y = X + Z, Z ~ N(0,N), при ограничении на мощность входа E[X²] ≤ P."
   },
   {
     id: 109,
-    q: "What does the signal-to-noise ratio represent in a Gaussian channel?",
-    correct: "The ratio of signal power to noise power; for a Gaussian channel C = ½ log(1 + P/N).",
+    q: "For a Gaussian channel with signal power P and noise power N, what is its capacity in bits per channel use?",
+    correct: "C = ½ log2(1 + P/N)",
     wrong: [
-      "The ratio of bandwidth to noise power.",
-      "The ratio of codeword length to block length.",
-      "The ratio of channel capacity to entropy."
+      "C = log2(1 + P/N)",
+      "C = ½ log2(1 + N/P)",
+      "C = ½ log2(P/N)"
     ],
-    why: "SNR = P/N — отношение мощности сигнала к мощности шума; пропускная способность гауссовского канала равна ½ log(1+SNR)."
+    why: "Для гауссовского канала с мощностью сигнала P и мощностью шума N SNR = P/N, а пропускная способность равна C = ½ log2(1 + P/N) бит на использование канала."
   },
   {
     id: 110,
-    q: "What is the main purpose of the Nyquist-Shannon sampling theorem?",
-    correct: "A bandlimited signal can be reconstructed exactly from samples taken at a rate of at least twice its bandwidth (2W).",
+    q: "A signal is bandlimited to W hertz. Which sampling condition guarantees exact reconstruction?",
+    correct: "Sampling at a rate of at least 2W samples per second.",
     wrong: [
-      "A signal must be sampled at least at its bandwidth W.",
-      "Sampling at any rate preserves all information.",
-      "Only digital signals can be sampled."
+      "Sampling at a rate of at least W samples per second.",
+      "Sampling at a rate of at least W/2 samples per second.",
+      "Sampling at a rate of at least 4W samples per second."
     ],
     why: "Теорема Котельникова–Шеннона: сигнал с полосой W точно восстанавливается по отсчётам с частотой не менее 2W."
   }
