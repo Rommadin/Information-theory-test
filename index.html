@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Теория информации — тренажёр</title>
+  <meta name="description" content="Тренажёр по теории информации: 110 вопросов, 4 варианта ответа, разбор ошибок, повтор ошибок и база ответов.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-decor bg-decor-a" aria-hidden="true"></div>
+  <div class="bg-decor bg-decor-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-text">
+          <strong>Теория информации</strong>
+          <small>тренажёр · 110 вопросов</small>
+        </span>
+      </button>
+      <nav class="tabs" aria-label="Разделы">
+        <button class="tab is-active" type="button" data-view="train">Тренажёр</button>
+        <button class="tab" type="button" data-view="mistakes">Ошибки <span class="tab-badge" id="mistakesBadge">0</span></button>
+        <button class="tab" type="button" data-view="base">База ответов</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <!-- ============ СТАРТ ============ -->
+    <section class="view" id="view-start" aria-labelledby="heroTitle">
+      <div class="hero card">
+        <div class="hero-copy">
+          <span class="eyebrow">Information Theory · Exam Trainer</span>
+          <h1 id="heroTitle">Проверьте себя по теории информации</h1>
+          <p class="lead">110 вопросов с четырьмя близкими по смыслу вариантами ответа. После теста сайт покажет, где вы ошиблись, и даст кнопку «Повторить ошибки».</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="startBtn" type="button">Начать тест <span aria-hidden="true">→</span></button>
+            <button class="btn btn-secondary btn-lg" id="startMistakesBtn" type="button">Повторить ошибки <span class="btn-count" id="startMistakesCount">0</span></button>
+          </div>
+          <p class="hint">Ответы и ошибки сохраняются в вашем браузере.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 230" role="img" aria-label="График бинарной энтропии">
+            <defs>
+              <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <line x1="42" y1="188" x2="296" y2="188" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="42" y1="188" x2="42" y2="28" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="169" y1="40" x2="169" y2="188" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <line x1="42" y1="40" x2="296" y2="40" stroke="#e2e8f0" stroke-width="1"/>
+            <polyline points="42,188 67.4,118.6 92.8,81.2 118.2,57.6 143.6,44.3 169,40 194.4,44.3 219.8,57.6 245.2,81.2 270.6,118.6 296,188" fill="none" stroke="url(#curveGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="169" cy="40" r="5" fill="#4f46e5"/>
+            <text x="180" y="38" font-size="12" fill="#475569" font-family="system-ui, sans-serif">H = 1 бит</text>
+            <text x="169" y="210" font-size="12" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">p = 0.5</text>
+            <text x="52" y="34" font-size="12" fill="#64748b" font-family="system-ui, sans-serif">H(p)</text>
+            <text x="272" y="210" font-size="12" fill="#64748b" font-family="system-ui, sans-serif">p = 1</text>
+            <text x="30" y="210" font-size="12" fill="#64748b" font-family="system-ui, sans-serif">0</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat card">
+          <span class="stat-label">Вопросов в базе</span>
+          <strong class="stat-value" id="statTotal">110</strong>
+          <span class="stat-note">4 варианта ответа</span>
+        </div>
+        <div class="stat card">
+          <span class="stat-label">Ошибок сейчас</span>
+          <strong class="stat-value stat-danger" id="statMistakes">0</strong>
+          <span class="stat-note">вопросов ждут повтора</span>
+        </div>
+        <div class="stat card">
+          <span class="stat-label">Точность ответов</span>
+          <strong class="stat-value stat-accent" id="statAccuracy">—</strong>
+          <span class="stat-note" id="statAnswered">пока нет ответов</span>
+        </div>
+      </div>
+
+      <div class="how card">
+        <h2>Как устроен тренажёр</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Отвечайте на вопросы</strong>
+              <p>В каждом вопросе 4 похожих варианта — нужно выбрать один. Сразу после выбора появится правильный ответ и пояснение.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Смотрите разбор ошибок</strong>
+              <p>После теста видно, сколько ошибок вы допустили, какие именно вопросы провалены и какой ответ был верным.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Повторяйте только ошибки</strong>
+              <p>Кнопка «Повторить ошибки» запускает тест только по вопросам, где вы ошиблись. Правильный ответ в режиме повтора убирает вопрос из списка.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div>
+              <strong>Заглядывайте в базу ответов</strong>
+              <p>Все 110 вопросов с правильными ответами и пояснениями доступны в разделе «База ответов» — с поиском и фильтром по вашим ошибкам.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ВОПРОС ============ -->
+    <section class="view" id="view-quiz" hidden aria-labelledby="questionText">
+      <div class="quiz-bar card">
+        <div class="quiz-meta">
+          <span class="mode-chip" id="quizModeLabel">Полный тест</span>
+          <span class="quiz-counter" id="quizCounter">Вопрос 1 из 110</span>
+        </div>
+        <div class="quiz-score" aria-live="polite">
+          <span class="score-pill score-good">✓ <b id="liveCorrect">0</b></span>
+          <span class="score-pill score-bad">✕ <b id="liveWrong">0</b></span>
+        </div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогресс теста">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <article class="question-card card">
+        <div class="question-kicker" id="questionKicker">Вопрос 1</div>
+        <h2 class="question-text" id="questionText" tabindex="-1"></h2>
+        <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
+        <div class="feedback" id="feedback" hidden aria-live="polite">
+          <div class="feedback-head" id="feedbackHead"></div>
+          <p class="feedback-why" id="feedbackWhy"></p>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn btn-ghost" id="quitBtn" type="button">Завершить</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" disabled>Далее <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <p class="kbd-hint">Клавиши <kbd>1</kbd>–<kbd>4</kbd> выбирают ответ. <kbd>Enter</kbd> — следующий вопрос.</p>
+    </section>
+
+    <!-- ============ РЕЗУЛЬТАТ ============ -->
+    <section class="view" id="view-result" hidden aria-labelledby="resultTitle">
+      <div class="result-hero card">
+        <div class="result-ring" id="resultRing">
+          <div class="result-ring-inner">
+            <span id="resultPercent">0%</span>
+            <small>точность</small>
+          </div>
+        </div>
+        <div class="result-copy">
+          <span class="eyebrow" id="resultEyebrow">Тест завершён</span>
+          <h1 id="resultTitle">Результат</h1>
+          <p class="lead" id="resultSubtitle"></p>
+          <div class="result-chips" id="resultChips"></div>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryMistakesBtn" type="button">Повторить ошибки</button>
+            <button class="btn btn-secondary" id="retryAgainBtn" type="button">Пройти заново</button>
+            <button class="btn btn-ghost" id="resultBaseBtn" type="button">База ответов</button>
+            <button class="btn btn-ghost" id="resultHomeBtn" type="button">На главную</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card review-card" id="resultMistakesCard">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Разбор</span>
+            <h2>Где были ошибки</h2>
+          </div>
+          <span class="count-pill" id="resultMistakesCount">0</span>
+        </div>
+        <div class="review-list" id="resultMistakesList"></div>
+      </div>
+
+      <div class="card perfect-card" id="resultPerfectCard" hidden>
+        <div class="perfect-emoji" aria-hidden="true">🎉</div>
+        <h2>Ни одной ошибки!</h2>
+        <p>Отличный результат — можно переходить к базе ответов для повторения или пройти тест ещё раз.</p>
+      </div>
+    </section>
+
+    <!-- ============ ОШИБКИ ============ -->
+    <section class="view" id="view-mistakes" hidden aria-labelledby="mistakesTitle">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Персональный разбор</span>
+          <h1 id="mistakesTitle">Мои ошибки</h1>
+          <p class="lead">Вопросы, в которых вы ошибались. Повторяйте их, пока список не опустеет: правильный ответ убирает вопрос отсюда.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="repeatAllMistakesBtn" type="button">Повторить все ошибки</button>
+          <button class="btn btn-ghost" id="clearMistakesBtn" type="button">Очистить список</button>
+        </div>
+      </div>
+      <div class="empty-state card" id="mistakesEmpty" hidden>
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h2>Ошибок нет</h2>
+        <p>Пройдите тест или повторите вопросы из базы ответов. Все допущенные ошибки будут собираться здесь.</p>
+        <button class="btn btn-primary" id="emptyStartBtn" type="button">Начать тест</button>
+      </div>
+      <div class="mistake-list" id="mistakesList"></div>
+    </section>
+
+    <!-- ============ БАЗА ОТВЕТОВ ============ -->
+    <section class="view" id="view-base" hidden aria-labelledby="baseTitle">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Справочник</span>
+          <h1 id="baseTitle">База ответов</h1>
+          <p class="lead">Все 110 вопросов с правильными ответами и краткими пояснениями. Ищите по тексту вопроса или ответа.</p>
+        </div>
+      </div>
+      <div class="base-toolbar card">
+        <label class="search-box" for="baseSearch">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.25 4.25 1.4-1.4-4.25-4.25A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" fill="currentColor"/></svg>
+          <input id="baseSearch" type="search" placeholder="Поиск: энтропия, Kraft, Markov, channel capacity…" autocomplete="off">
+        </label>
+        <div class="filter-chips" role="group" aria-label="Фильтр базы ответов">
+          <button class="chip is-active" type="button" data-base-filter="all">Все вопросы <span id="baseAllCount">110</span></button>
+          <button class="chip" type="button" data-base-filter="mistakes">Мои ошибки <span id="baseMistakesCount">0</span></button>
+        </div>
+      </div>
+      <p class="base-count" id="baseCount" aria-live="polite"></p>
+      <div class="base-list" id="baseList"></div>
+      <div class="empty-state card" id="baseEmpty" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h2>Ничего не найдено</h2>
+        <p>Попробуйте изменить запрос или переключить фильтр.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Теория информации · тренажёр для подготовки к экзамену</span>
+      <span>110 вопросов · данные хранятся локально в браузере</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
